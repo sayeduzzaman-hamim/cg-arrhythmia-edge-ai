@@ -1,0 +1,24 @@
+# Python & Env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# PyCharm
+.idea/
+
+# Large Datasets & Weights (Local + Google Drive)
+data/
+*.npz
+*.npy
+*.h5
+*.pt
+*.pth
+*.onnx
+*.tflite
+*.zip
+
+# OS
+Thumbs.db
+.DS_Store
