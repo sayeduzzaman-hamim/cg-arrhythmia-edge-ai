@@ -171,3 +171,17 @@ A single temperature `T > 0` is fit per seed by minimising the negative log-like
 ### CHANGELOG
 
 - (None yet — initial lock commit.)
+Entries below were added after the lock at commit `141e98e`. They do not alter the locked sections above. Each entry is labelled **Clarification** (the locked text already implies it) or **Specification added** (a detail the locked text left open).
+
+#### 2026-12-27
+
+1. **Clarification, architecture (Section 6).** Stem: `Conv1d(1 -> 32, kernel=7, padding=3, no bias)`, `BatchNorm1d`, `ReLU`. Three `ResBlock1D` stages: `32 -> 32` (kernel 5, stride 2), `32 -> 64` (kernel 5, stride 2), `64 -> 128` (kernel 3, stride 2). Each block is conv, BN, ReLU, conv, BN, then an optional SE block, then the residual addition with ReLU. A `1x1` conv plus BN shortcut is used when the shape changes. Then `AdaptiveAvgPool1d(1)`. If RR is enabled: `Linear(4, 32)`, BN, ReLU, `Dropout(0.2)`, `Linear(32, 32)`, BN, ReLU. Head: `Dropout(0.3)`, `Linear(feat, 64)`, ReLU, `Dropout(0.2)`, `Linear(64, 5)`. SE block: channel mean, `Linear(C, max(C // 8, 4))`, ReLU, `Linear(back to C)`, sigmoid, then channel-wise scaling.
+2. **Clarification, RR scaler (Section 2).** The scaler is computed as mean and standard deviation on DS1 Train, with `1e-8` added to the standard deviation. This is not `sklearn`'s `StandardScaler`. The statistics are saved with the run artifacts.
+3. **Clarification, calibrated prediction (Section 7.3).** `Label = argmax(logits / T + b)`. The uncalibrated baseline uses `b = [0, 0, 0, 0, 0]`, so its label is `argmax(logits)`.
+4. **Clarification, temperature (Section 7.2).** `T` is fit by minimising the unweighted mean cross-entropy on DS1 Validation, with `scipy.optimize.minimize_scalar` (`method='bounded'`, bounds `0.05` to `10.0`). A warning is logged if `T` lands on a bound.
+5. **Specification added, calibration constraints (Section 7.3).** The validation S recall and V recall use the same rule as the primary metric (Section 4): samples whose true label is Q are removed, and predicted Q for a true N/S/V/F beat counts as a false negative.
+6. **Specification added, bias grid (Section 7.3).** Values are `k * 0.2` for integer `k` from `-5` to `5`. Loop order is `b_n` (outer), `b_s`, `b_v` (inner). The tie-break key is `(objective rounded to 10 decimals, descending)`, then sum of `|b|` ascending, then grid index ascending.
+7. **Specification added, secondary metrics (Section 5).** Accuracy is reported twice: 4-class on the Q-removed subset, and 5-class on all samples. PR-AUC uses `softmax(logits / T)` with no bias, on all samples including Q. A class with no positive samples reports `null` rather than `0`.
+8. **Clarification, INT8 (Section 8).** "Dynamic INT8" means `torch.ao.quantization.quantize_dynamic` applied to `nn.Linear` layers only, with dtype `torch.qint8`, on the `onednn` quantized engine. Convolution layers stay FP32.
+9. **Clarification, determinism (Section 9).** `set_seed` sets `torch.backends.cudnn.deterministic = True` and `torch.backends.cudnn.benchmark = False`.
+10. **Clarification, which numbers are official (Sections 0 and 9).** The official V2 results come from the local run (Windows 11, RTX 2050, `torch 2.14.1+cu126`). The `v2_02` Colab numbers are legacy: they used the earlier 4-class formula and may not match the local run bit for bit.
