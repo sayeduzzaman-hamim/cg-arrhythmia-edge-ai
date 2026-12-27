@@ -350,8 +350,7 @@ def primary_scores(y_true: np.ndarray, y_pred: np.ndarray) -> dict:
     keep = y_true != Q_CLASS
     yt, yp = y_true[keep], y_pred[keep]
     p, r, f1, _ = precision_recall_fscore_support(
-        yt, yp, labels=PRIMARY_LABELS, zero_division=0
-    )
+        yt, yp, labels=PRIMARY_LABELS, average=None, zero_division=0    )
     return {
         "n_eval": int(keep.sum()),
         "macro_f1_4": float(np.mean(f1)),
@@ -375,8 +374,7 @@ def full_metrics(logits: np.ndarray, y_true: np.ndarray, T: float = 1.0, bias=No
 
     labels5 = list(range(N_CLASSES))
     p5, r5, f5, _ = precision_recall_fscore_support(
-        y_true, y_pred, labels=labels5, zero_division=0
-    )
+        y_true, y_pred, labels=labels5, average=None, zero_division=0    )
     probs = softmax_np(logits / T)
     pr_auc = {}
     for c, name in enumerate(CLASS_NAMES):
