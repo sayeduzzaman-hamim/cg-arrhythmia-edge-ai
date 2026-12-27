@@ -1,0 +1,186 @@
+{
+  "stage": "breakdown_seed2024",
+  "nature": "post-freeze, read-only, descriptive; not a hypothesis test",
+  "script_sha256": "F25A83938987F2BA50DFC289C41CF55BE138A92A3B6E31B10588FBAC9E187EC2",
+  "inputs": {
+    "calibration_sha256": "1029334B89ADE91E567490BCCD3B5A9E6EE411BBE500563BEE0F88CAFB423495",
+    "ds2_logits_file": "calibrate_and_eval\\ds2_logits\\D_ECG_RR_Focal_seed2024.npz",
+    "ds2_logits_sha256": "71A3E3CD4367DD47D11688B06745587FF3436DFC854679E93B0D3B2F9D6B51FC"
+  },
+  "configuration": "D_ECG_RR_Focal",
+  "seed": 2024,
+  "T": 0.7409980260138443,
+  "bias": [
+    -1.0,
+    1.0,
+    0.6,
+    0.0,
+    -2.0
+  ],
+  "reconciliation": "passed",
+  "changed_total": 3011,
+  "changed_with_true_Q": 2,
+  "transition_matrix": [
+    [
+      0,
+      1560,
+      280,
+      1089,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      31,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      18,
+      26,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      3,
+      3,
+      0
+    ]
+  ],
+  "true_class_of_changed": [
+    2451,
+    415,
+    87,
+    56,
+    2
+  ],
+  "correctness_of_changed": {
+    "wrong_to_right": 403,
+    "right_to_wrong": 2445,
+    "wrong_to_wrong": 163,
+    "right_to_right": 0
+  },
+  "S": {
+    "uncalibrated": {
+      "predicted_S": 1645,
+      "true_S": 1836,
+      "TP": 962,
+      "FP": 683,
+      "FN": 874,
+      "precision": 0.5848024316109423,
+      "recall": 0.5239651416122004,
+      "f1": 0.5527147371444987
+    },
+    "calibrated": {
+      "predicted_S": 3254,
+      "true_S": 1836,
+      "TP": 1298,
+      "FP": 1956,
+      "FN": 538,
+      "precision": 0.3988936693300553,
+      "recall": 0.7069716775599129,
+      "f1": 0.5100196463654224
+    }
+  },
+  "S_flows": {
+    "gained_total": 1609,
+    "lost_total": 0,
+    "gained_S_true_class_counts": [
+      1235,
+      336,
+      35,
+      3,
+      0
+    ],
+    "lost_S_true_class_counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "macro_decomposition": {
+    "per_class_f1_delta": {
+      "N": -0.023604696208980536,
+      "S": -0.042695090779076295,
+      "V": -0.024772906094831626,
+      "F": -0.009375952278862308
+    },
+    "per_class_precision_delta": {
+      "N": 0.010232032814118885,
+      "S": -0.18590876228088693,
+      "V": -0.05697854464204055,
+      "F": -0.015299181055973592
+    },
+    "per_class_recall_delta": {
+      "N": -0.0550228413768149,
+      "S": 0.18300653594771243,
+      "V": 0.013358185771978781,
+      "F": 0.030927835051546386
+    },
+    "macro_delta": -0.025112161340437693
+  },
+  "one_at_a_time": [
+    {
+      "component": "N",
+      "bias_value": -1.0,
+      "changed_vs_uncalibrated": 1983,
+      "macro_f1_4": 0.6190664835792198,
+      "delta_macro_f1_4": -0.004622075902565248,
+      "predicted_S": 2299,
+      "S_precision": 0.5097868638538495,
+      "S_recall": 0.6383442265795207
+    },
+    {
+      "component": "S",
+      "bias_value": 1.0,
+      "changed_vs_uncalibrated": 780,
+      "macro_f1_4": 0.6331410688207691,
+      "delta_macro_f1_4": 0.009452509338984116,
+      "predicted_S": 2425,
+      "S_precision": 0.5142268041237114,
+      "S_recall": 0.6791938997821351
+    },
+    {
+      "component": "V",
+      "bias_value": 0.6000000238418579,
+      "changed_vs_uncalibrated": 186,
+      "macro_f1_4": 0.6130409747799715,
+      "delta_macro_f1_4": -0.010647584701813484,
+      "predicted_S": 1599,
+      "S_precision": 0.5766103814884302,
+      "S_recall": 0.5021786492374728
+    },
+    {
+      "component": "F",
+      "bias_value": 0.0,
+      "changed_vs_uncalibrated": 0,
+      "macro_f1_4": 0.623688559481785,
+      "delta_macro_f1_4": 0.0,
+      "predicted_S": 1645,
+      "S_precision": 0.5848024316109423,
+      "S_recall": 0.5239651416122004
+    },
+    {
+      "component": "Q",
+      "bias_value": -2.0,
+      "changed_vs_uncalibrated": 7,
+      "macro_f1_4": 0.623695126467265,
+      "delta_macro_f1_4": 6.5669854799610405e-06,
+      "predicted_S": 1645,
+      "S_precision": 0.5848024316109423,
+      "S_recall": 0.5239651416122004
+    }
+  ]
+}
