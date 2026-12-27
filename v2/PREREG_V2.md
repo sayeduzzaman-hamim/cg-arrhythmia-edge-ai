@@ -214,3 +214,33 @@ Entries below were added after the lock at commit `141e98e`. They do not alter t
 32. **Disclosure, descriptive comparison with the margin alternative (Section 7.1; extends item 29).** After DS2 results were viewed, the DS2 values of B_ECG_RR_CE were compared with those of the selected D_ECG_RR_Focal. Mean 4-class macro-F1: B 0.6341 ± 0.0437, D 0.6234 ± 0.0228. Mean DS2 S recall: B 0.6316, D 0.5527. This comparison is descriptive. It does not change the selection, which was fixed under the margin rule using DS1 validation only. B's DS2 values are used only in H1 (B minus A), as specified.
 33. **Clarification, effective bias on raw logits (Section 7.3).** The calibrated prediction argmax(logits / T + b) equals argmax(logits + T·b). The effective offset on raw logits is therefore T times the bias. The per-seed effective offsets are reported in Appendix B of REPORT_V2.md. The locked formula is unchanged.
 34. **Post-freeze read-only check (Sections 0 and 7.3).** After DS2 results were viewed, a second read-only check was run on the seed-42 calibrated predictions. It compared the uncalibrated and calibrated predicted classes for each DS2 beat whose label changed (n = 32). All 32 changed beats had uncalibrated predicted class Q (class 4) and true class N (class 0); after calibration, their predicted classes were N (30), V (1), and F (1). No frozen value was changed. The check is reproduced in Appendix A of the report. Its results are descriptive only.
+35. **Post-freeze, read-only, descriptive breakdown of the seed-2024 calibration (extends items 30, 33 and 34; Sections 1, 5, 6 and 7.3).** After DS2 results were viewed, `v2/breakdown_seed2024.py` (commit `8d88033`) was run twice on the frozen seed-2024 calibration of D_ECG_RR_Focal and its saved DS2 logits. Both runs produced the same output file, with SHA-256 `4F3E4C3A03A5230822A98DCED106DD408DCFDD72CAA94510A42CE748A445DFA3`. Seed 2024 was chosen because it is the only seed whose frozen calibration contains a tuned bias. Before analysis, the script checked the calibration hash and the logits hash, and checked that its recomputation reproduces the stored DS2 values for that seed (reconciliation passed). No frozen value was changed. No hypothesis was re-tested, and nothing was selected or refitted.
+
+    (a) Changed labels: 3,011, of which 2 have true label Q. Transitions from uncalibrated to calibrated predicted class: N→S 1,560; N→V 280; N→F 1,089; V→S 31; F→S 18; F→V 26; Q→N 1; Q→V 3; Q→F 3. No uncalibrated S prediction changed, and no beat was moved to Q. True classes of the changed beats: N 2,451; S 415; V 87; F 56; Q 2.
+
+    (b) Correctness of changed beats, 5-class, over all 49,668 DS2 beats: wrong→right 403; right→wrong 2,445; wrong→wrong 163. The right→right count is zero by construction, because a changed beat cannot be correct under both predictions. The net change in correct predictions is 403 − 2,445 = −2,042, which is −4.11 percentage points of 5-class accuracy.
+
+    (c) S class, Q removed (Section 4):
+
+    | Arm | Predicted S | TP | FP | FN | Precision | Recall | F1 |
+    |---|---|---|---|---|---|---|---|
+    | Uncalibrated | 1,645 | 962 | 683 | 874 | 0.5848 | 0.5240 | 0.5527 |
+    | Calibrated | 3,254 | 1,298 | 1,956 | 538 | 0.3989 | 0.7070 | 0.5100 |
+
+    S predictions gained: 1,609 (true N 1,235; true S 336; true V 35; true F 3; true Q 0). S predictions lost: 0. The 1,609 new S predictions are correct in 336 cases (precision 0.209).
+
+    (d) Per-class F1 change, calibrated minus uncalibrated: N −0.0236; S −0.0427; V −0.0248; F −0.0094. Their mean, −0.0251, equals the seed-2024 H2 difference.
+
+    (e) One-at-a-time check. Each bias component is applied alone with the same T, and the other components are zero.
+
+    | Component | Bias | Changed labels | Macro-F1 change | Predicted S | S precision | S recall |
+    |---|---|---|---|---|---|---|
+    | N | −1.00 | 1,983 | −0.004622 | 2,299 | 0.5098 | 0.6383 |
+    | S | +1.00 | 780 | +0.009453 | 2,425 | 0.5142 | 0.6792 |
+    | V | +0.60 | 186 | −0.010648 | 1,599 | 0.5766 | 0.5022 |
+    | F | 0.00 | 0 | 0.000000 | 1,645 | 0.5848 | 0.5240 |
+    | Q | −2.00 | 7 | +0.000007 | 1,645 | 0.5848 | 0.5240 |
+
+    The sum of the five single-component macro-F1 changes is −0.005810. The joint change is −0.025112. The residual, −0.019302, is an interaction effect, which this check does not decompose. Alone, the N and S components add 654 and 780 predicted S beats. Together they add 1,609, which is more than their sum (1,434).
+
+    (f) Limits. The analysis is descriptive and post hoc. It covers one seed. It does not test calibration as a method.
