@@ -95,13 +95,22 @@
       "rr_bad": 0
     }
   },
-  "env": {
+  "data_generation_env": {
+    "platform": "Google Colab",
+    "source_notebook": "v2/v2_01_dataset_recordwise_split.ipynb",
+    "note": "NPZ generated in Colab; exact Colab runtime versions were not logged at generation time, artifact integrity verified locally via SHA-256."
+  },
+  "local_training_and_benchmark_env": {
     "python": "3.13.7",
     "torch": "2.14.1+cu126",
     "cuda": true,
     "gpu": "NVIDIA GeForce RTX 2050",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
-    "sklearn": "1.10.0"
+    "sklearn": "1.10.0",
+    "cpu": "AMD Ryzen 5 7535HS with Radeon Graphics",
+    "cpu_cores": 6,
+    "cpu_logical_processors": 12,
+    "os": "Windows-11-10.0.26300-SP0"
   }
 }
