@@ -1,0 +1,173 @@
+# PREREG_V2: Pre-registration for V2 ECG Arrhythmia Experiments
+
+Status: LOCKED upon the Git commit adding this file to `v2/`. The locking commit message records the SHA-256 of `v2/DATA_ENV_LOCK.json`.
+
+## 0. Prior exposure disclosure (read first)
+
+Before this document was written, the `v2_02_isolated_ablation_multiseed.ipynb` notebook (isolated ablation, 5 experiments x 5 seeds) was run and saved. Its outputs include DS2 test metrics for every run and a final 5-seed summary on DS2. Those DS2 metrics were computed with an earlier 4-class formula (`np.mean(f1[:4])` over labels `0-4`), which did not remove true Q beats.
+
+Consequences:
+- DS2 is not a blind test for any configuration in this document.
+- DS2 results reported under the locked formula in Section 4 are re-evaluations with disclosed prior exposure. They are not confirmatory evidence.
+- The DS1 validation split (Section 2) was chosen by searching over label distributions in DS1, not by model performance.
+- The model selection margin rule (Section 7.1) was written after the earlier validation summaries were viewed.
+- Confirmatory testing will use an independent dataset (INCART or SVDB, as in the Phase 2 plan). That test has not been run.
+
+## 1. Objective and hypotheses
+
+Objective: check whether the V1 findings hold under a strict record-wise AAMI inter-patient protocol, report results across multiple seeds, and measure CPU inference latency in a reproducible way.
+
+- H1 (RR features and S recall): Under identical architecture and loss, adding the four RR features increases S-class recall on DS2. Two paired comparisons are tested: `B vs A` (`gamma = 0`) and `D vs C` (`gamma = 2`). H1 is supported if, for both pairs, the mean paired difference in S recall across the 5 seeds is positive and the difference is positive in at least 4 of 5 seeds.
+- H2 (calibration): For the selected configuration (Section 7.1), calibrated predictions (bias tuned on DS1 validation, Section 7.3) give a higher DS2 4-class macro-F1 than uncalibrated predictions (`bias = [0, 0, 0, 0, 0]`). H2 is supported if the mean paired difference across seeds is positive and the difference is positive in at least 4 of 5 seeds.
+- Exploratory (reported descriptively, not confirmatory): the effect of the SE block (`E vs D`) on all per-class metrics.
+
+## 2. Data and split
+
+- Source: MIT-BIH Arrhythmia Database with the AAMI inter-patient split (de Chazal et al., 2004). Four paced records (102, 104, 107, 217) are excluded, leaving 44 records: 22 in DS1 and 22 in DS2.
+- DS1 is split record-wise into Train (17 records) and Validation (5 records). Validation records: `114, 124, 205, 220, 223`. The split was chosen by an exhaustive search over all 5-record combinations of DS1 (26,334 combinations). The chosen combination has N, S, V and F validation fractions closest to 20% (sum of squared differences).
+- DS2 is the AAMI test set (22 records), unchanged.
+- Record overlap between Train, Validation and Test: `0, 0, 0` (checked by assertion in code).
+- Beat counts after dropping the first and last beat of each record (needed for RR features; 44 beats dropped from DS2):
+
+| Split | N | S | V | F | Q | Total |
+|---|---|---|---|---|---|---|
+| Train | 35908 | 730 | 3154 | 380 | 8 | 40180 |
+| Validation | 9916 | 213 | 634 | 34 | 0 | 10797 |
+| Test | 44218 | 1836 | 3219 | 388 | 7 | 49668 |
+
+- Signal processing: Butterworth bandpass, 0.5-40 Hz, order 4, zero-phase (`filtfilt`), sampling rate 360 Hz.
+- Windows: 256 samples centred on the R-peak.
+- Per-beat normalisation: each 256-sample window is z-scored (mean 0, standard deviation 1).
+- RR features (4 values per beat):
+  - `pre_rr`: interval from the previous beat to this beat.
+  - `post_rr`: interval from this beat to the next beat. This uses one beat of lookahead, so it is not causal.
+  - `local_rr`: mean of the last up to 10 RR intervals ending at this beat's `pre_rr`. This is causal.
+  - `rr_ratio`: `pre_rr / (local_rr + 1e-6)`.
+- The RR features are standardised with a scaler fit on DS1 Train only.
+- Dataset file SHA-256: `3D97B3ECD0603DE03E53F78AAC28374E74E0E812663D5BA73B30A3DAAA79457E`.
+- V1 differences (legacy, not comparable): V1 used a beat-level stratified validation split, so records overlapped between Train and Validation. V1 DS2 contained 49,691 beats.
+
+## 3. Class mapping
+
+AAMI EC57 grouping, as in `v2/v2_01_dataset_recordwise_split.ipynb`:
+- N: `N, L, R, e, j`
+- S: `A, a, J, S`
+- V: `V, E`
+- F: `F`
+- Q: `/, f, Q` (paced and unknown beats)
+
+Class indices: `N = 0, S = 1, V = 2, F = 3, Q = 4`. Training uses all 5 classes.
+
+## 4. Primary metric
+
+4-class macro-F1 over `N, S, V, F`, computed as follows:
+1. Remove every sample whose true label is `Q` (`y_true != 4`).
+2. A prediction of `Q` for a true `N, S, V` or `F` beat counts as a false negative for the true class.
+3. Compute per-class F1 with `labels = [0, 1, 2, 3]` and average the four values.
+
+This same definition is used for model selection on DS1 validation (Section 7.1).
+
+Reporting: mean and standard deviation across the 5 seeds, on DS2, with the prior exposure label from Section 0.
+
+## 5. Secondary metrics (reported, never used for decisions)
+
+- 5-class macro-F1 (includes Q; Q has 0 validation beats and 7 test beats, so Q metrics are descriptive only).
+- Per-class precision, recall and F1 for N, S, V, F and Q.
+- Accuracy.
+- Per-class PR-AUC, with chance baselines (class prevalence).
+- 5x5 confusion matrix, per seed and aggregated.
+- Raw Q beat counts.
+
+## 6. Training protocol
+
+- Architecture: `ControlledECGNet` (verified against `v2_02_isolated_ablation_multiseed.ipynb`):
+  - Stem: `Conv1d(1 -> 32, kernel=7, padding=3, bias=False)` + `BatchNorm1d` + `ReLU`.
+  - Three `ResBlock1D` stages: `32 -> 32` (kernel 5, stride 2), `32 -> 64` (kernel 5, stride 2), `64 -> 128` (kernel 3, stride 2). When `use_se=True`, an `SEBlock1D` (reduction 8, min width 4) is applied inside each residual block after the second `BatchNorm1d` and before residual addition.
+  - Global pooling: `AdaptiveAvgPool1d(1)`.
+  - Optional RR branch (`use_rr=True`): `Linear(4 -> 32)` + `BatchNorm1d` + `ReLU` + `Dropout(0.2)` + `Linear(32 -> 32)` + `BatchNorm1d` + `ReLU`, concatenated with ECG features (`128 + 32 = 160`).
+  - Classification head: `Dropout(0.3)` + `Linear(feat_dim -> 64)` + `ReLU` + `Dropout(0.2)` + `Linear(64 -> 5)`.
+- Configurations:
+
+| Name | use_rr | use_se | gamma |
+|---|---|---|---|
+| A_ECG_CE | no | no | 0 |
+| B_ECG_RR_CE | yes | no | 0 |
+| C_ECG_Focal | no | no | 2 |
+| D_ECG_RR_Focal | yes | no | 2 |
+| E_SE_RR_Focal | yes | yes | 2 |
+
+- Loss: `NormalizedFocalLoss`. Class weights are `clip(N_train / (5 * n_c), 1, 15)`, computed on DS1 Train counts. The weights are approximately `[1.000, 11.008, 2.548, 15.000, 15.000]` for `[N, S, V, F, Q]`. The loss is `sum(alpha_t * (1 - p_t)^gamma * CE) / (sum(alpha_t) + 1e-8)`. The focal factor is applied only when `gamma > 0`.
+- Gradient clipping: global norm `1.0`.
+- Optimiser: `AdamW`, learning rate `1e-3`, weight decay `1e-4`.
+- Scheduler: cosine annealing, `T_max = 30`, `eta_min = 1e-5`.
+- Batch size: `256` for training, `512` for validation and test.
+- Maximum epochs: `30`. Early stopping with patience `7` on DS1 validation 4-class macro-F1 (Section 4). The best checkpoint is kept.
+- Seeds: `[42, 123, 456, 789, 2024]`. Each seed is a full, independent run. The seed is set for Python `random`, NumPy, PyTorch and CUDA, and for the `DataLoader` generator.
+
+## 7. Model selection, temperature and bias
+
+### 7.1 Configuration selection (DS1 validation only)
+
+1. For each configuration A to E, compute the mean over 5 seeds of the DS1 validation 4-class macro-F1 (Section 4), using each seed's best checkpoint.
+2. Select the configuration with the highest mean.
+3. Margin rule: if the top two means differ by less than `0.01`, select the one with fewer components. Components are RR features, SE block and focal loss (`A = 0, B = 1, C = 1, D = 2, E = 3`). If the two have equal complexity, select the one with the higher mean.
+
+The selected configuration is used for H2 and for the edge benchmark. H1 uses configurations A, B, C, and D (`E vs D` is exploratory).
+
+### 7.2 Temperature
+
+A single temperature `T > 0` is fit per seed by minimising the negative log-likelihood on DS1 validation only.
+
+### 7.3 Bias
+
+- Bias vector: `b = [b_n, b_s, b_v, b_f, b_q]`. `b_f = 0.0` and `b_q = -2.0` are fixed and not tuned.
+- Calibrated prediction rule: `y_hat = argmax((logits / T) + b)`, where `T` is the per-seed temperature from Section 7.2. Because `T > 0`, uncalibrated predictions (`b = [0, 0, 0, 0, 0]`) satisfy `argmax(logits / T) = argmax(logits)`.
+- Grid: `b_n`, `b_s` and `b_v` each take the values `-1.0, -0.8, ..., +1.0` (11 values each, 1,331 combinations).
+- Objective: maximise DS1 validation 4-class macro-F1 (Section 4), subject to the hard constraints:
+  - validation S recall >= 0.65
+  - validation V recall >= 0.85
+- Tie-break: among grid points with equal objective, choose the one with the smallest `|b_n| + |b_s| + |b_v|`. If still tied, choose the first point in grid order.
+- If no grid point satisfies the constraints: `b = [0, 0, 0, 0, -2.0]` and the log records `"constraint_not_met": true`.
+- The bias search runs separately for each seed.
+- DS2 is evaluated once per seed, after the bias is fixed. DS2 is never used to make any choice in this document, although see Section 0 for prior exposure.
+
+## 8. Edge benchmark protocol
+
+- Hardware: AMD Ryzen 5 7535HS (6 cores, 12 threads), Windows 11, CPU only, PyTorch CPU inference.
+- This is a CPU proxy. It is not a microcontroller measurement, and no ESP32 or MCU result is claimed.
+- Model: FP32 TorchScript export and dynamic INT8 quantised export of the seed-42 checkpoint of the configuration selected in Section 7.1.
+- Input: the first 500 beats of DS2 test, in file order. Labels are not used.
+- Batch size: `1`. Mode: `eval`, `torch.no_grad()`.
+- Threads: primary run with `torch.set_num_threads(1)`. Secondary run with `6` threads.
+- Warm-up: `50` calls. Measurement: `500` calls per repeat, `5` repeats.
+- Reported: median and standard deviation across repeats, `p95` per beat, parameter count and model file size.
+- Scope: the benchmark measures model inference time only. A real device using `post_rr` would also wait for the next beat (one RR interval, typically 600 to 1000 ms) before classifying. That waiting time is not included in the benchmark and must be stated wherever latency is reported.
+- V1 benchmark numbers (`1.846 ms` FP32, `2.287 ms` INT8) used random input and an unspecified thread count. They are legacy and not comparable.
+
+## 9. Environment lock
+
+- Dataset generation: Google Colab, notebook `v2/v2_01_dataset_recordwise_split.ipynb`. Exact Colab runtime versions were not logged at generation time. The SHA-256 of the dataset file was verified locally.
+- Training and benchmark (local PC): Windows 11 (`Windows-11-10.0.26300-SP0`), Python `3.13.7`, `torch 2.14.1+cu126` (CUDA available), NumPy `2.5.5`, SciPy `1.18.1`, scikit-learn `1.10.0`, GPU NVIDIA GeForce RTX 2050, CPU AMD Ryzen 5 7535HS (6 cores, 12 threads).
+- Lock file: `v2/DATA_ENV_LOCK.json` at commit `692995a`. SHA-256 of that file: `C44C96AC316D6BD1BBC12123E33084C26E39952C24CF700036195401B3FE8360`.
+- Code: the locked analysis script implementing Sections 4, 6, 7 and 8 will be committed to `v2/` before execution. Its commit hash will be recorded in the run manifest and appended to the CHANGELOG in Section 10.
+
+## 10. Deviations, change log and limitations
+
+- Any change after the lock is recorded in a `CHANGELOG` section, with the date, the reason and the affected section. Original text is never deleted.
+- Exploratory analyses are labelled as exploratory and do not change the primary conclusions.
+- Negative results are reported in full.
+- Known limitations:
+  - DS2 prior exposure (Section 0).
+  - DS1 validation split chosen by label-distribution search (Section 2).
+  - `post_rr` uses one beat of lookahead (Section 2 and Section 8).
+  - Q has 8 training beats, 0 validation beats and 7 test beats. Q metrics are descriptive only.
+  - Q and F both receive the maximum class weight of 15, and Q has only 8 training beats. The Q weight may cause overfitting.
+  - F has 34 validation beats, so F-related choices are not tuned.
+  - V1 test S recall was 64.56%, below the 0.65 constraint used on validation. The gap between validation and test should be reported as is.
+  - The benchmark is a CPU proxy and excludes the beat-waiting time described in Section 8.
+  - Colab runtime versions were not logged.
+  - Only one dataset is used for the reported results. Cross-dataset confirmation is pending.
+
+### CHANGELOG
+
+- (None yet — initial lock commit.)
