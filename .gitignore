@@ -22,3 +22,5 @@ data/
 # OS
 Thumbs.db
 .DS_Store
+
+v2_artifacts/
