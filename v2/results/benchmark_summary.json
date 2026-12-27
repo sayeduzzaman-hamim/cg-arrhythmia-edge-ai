@@ -1,0 +1,208 @@
+{
+  "stage": "benchmark_cpu_proxy",
+  "mode": "official",
+  "started_utc": "2026-12-27T06:40:54+00:00",
+  "finished_utc": "2026-12-27T06:41:16+00:00",
+  "scope": "CPU proxy. Model forward time per beat. Excludes the wait for the next beat required by post_rr, and any device I/O. Not a microcontroller measurement.",
+  "notes": "plugged in; high-performance plan; browser and background apps closed",
+  "cpu": {
+    "name": "AMD Ryzen 5 7535HS with Radeon Graphics",
+    "logical_cores": 12,
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "environment": {
+    "python": "3.13.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.14.1+cu126",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 2050",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sklearn": "1.10.0",
+    "git_commit": "851cdec630281ea9f4a49063db7c8fec601491c0"
+  },
+  "code_fingerprint_sha256": "1DBD1EC9F895075B9E44D0FB280A6B0944F3BE946E0F95B529C0ACD612C6B0A2",
+  "selected_configuration": "D_ECG_RR_Focal",
+  "model_source": {
+    "seed": 42,
+    "checkpoint_sha256": "8EF402B9D8B7EA049AF7A27E0014989376CFC881CB38ED475B0A1C9D1B1DFCE3",
+    "calibration_sha256": "1029334B89ADE91E567490BCCD3B5A9E6EE411BBE500563BEE0F88CAFB423495",
+    "stage1_manifest_sha256": "3AEAFABDB154617D9EBB079B04838C96A4897DF90A34B4F5F0F179F2BD78A182"
+  },
+  "inputs": {
+    "file": "E:\\cg-arrhythmia-edge-ai\\v2_artifacts\\benchmark_cpu_proxy\\bench_inputs_ds2_first500.npz",
+    "sha256": "BBFE9F33EF506CA850C1BA2AA67492025E2BA069A896912FE8D18A3A3B192964",
+    "n": 500,
+    "source": "DS2 test, first beats in file order, RR scaled with DS1-Train statistics. No labels are used."
+  },
+  "protocol": {
+    "precisions": [
+      "fp32",
+      "int8"
+    ],
+    "thread_settings": [
+      1,
+      6
+    ],
+    "engine_int8": "onednn",
+    "warmup_calls": 50,
+    "repeats": 5,
+    "calls_per_repeat": 500,
+    "order": "fp32 t1, fp32 t6, int8 t1, int8 t6; one fresh process each"
+  },
+  "parameters": {
+    "total": 139557,
+    "linear_quantized": 11845,
+    "linear_share": 0.0848757138660189,
+    "conv_bn_and_other": 127712,
+    "int8_linear_modules": 4
+  },
+  "artifacts": {
+    "fp32": {
+      "path": "E:\\cg-arrhythmia-edge-ai\\v2_artifacts\\benchmark_cpu_proxy\\fp32_ts.pt",
+      "sha256": "A3B225A52A1AEAFF8CB0B720112BC6B483EB934040091AA1B8CCC0ACD8CA15BB",
+      "bytes": 646296
+    },
+    "int8": {
+      "path": "E:\\cg-arrhythmia-edge-ai\\v2_artifacts\\benchmark_cpu_proxy\\int8_ts.pt",
+      "sha256": "C19B9D40634B96D3C26C700048369108A8130AACB5B0559E35BD7D6BBFE5C67C",
+      "bytes": 624092
+    }
+  },
+  "export_warnings": {
+    "fp32": [
+      "`torch.jit.trace` is deprecated. Please switch to `torch.compile` or `torch.export`.",
+      "`torch.jit.trace_method` is deprecated. Please switch to `torch.compile` or `torch.export`.",
+      "`torch.jit.trace_method` is deprecated. Please switch to `torch.compile` or `torch.export`.",
+      "`torch.jit.save` is deprecated. Please switch to `torch.export`."
+    ],
+    "int8": [
+      "`torch.jit.trace` is deprecated. Please switch to `torch.compile` or `torch.export`.",
+      "`torch.jit.trace_method` is deprecated. Please switch to `torch.compile` or `torch.export`.",
+      "`torch.jit.trace_method` is deprecated. Please switch to `torch.compile` or `torch.export`.",
+      "`torch.jit.save` is deprecated. Please switch to `torch.export`."
+    ]
+  },
+  "parity": {
+    "n": 500,
+    "fp32_eager_vs_torchscript_max_abs_logit_diff": 0.0,
+    "int8_eager_vs_torchscript_max_abs_logit_diff": 0.0,
+    "int8_vs_fp32_top1_agreement": 1.0,
+    "predicted_class_counts_fp32": [
+      495,
+      5,
+      0,
+      0,
+      0
+    ],
+    "predicted_class_counts_int8": [
+      495,
+      5,
+      0,
+      0,
+      0
+    ]
+  },
+  "results": {
+    "fp32": {
+      "1": {
+        "median_ms": 0.55205,
+        "std_ms_ddof1": 0.059296306798990436,
+        "p95_pooled_ms": 0.8786499999999998,
+        "per_repeat_median_ms": [
+          0.53995,
+          0.5398000000000001,
+          0.68015,
+          0.5701499999999999,
+          0.55205
+        ],
+        "per_repeat_p95_ms": [
+          0.6523099999999998,
+          0.6497349999999997,
+          1.0330899999999998,
+          0.9124899999999998,
+          0.7999399999999994
+        ],
+        "n_calls_measured": 2500,
+        "torch_num_threads": 1,
+        "torch_num_interop_threads": 6,
+        "engine": "onednn",
+        "warnings_in_timed_loop": []
+      },
+      "6": {
+        "median_ms": 0.46795,
+        "std_ms_ddof1": 0.022896686441491905,
+        "p95_pooled_ms": 0.6283099999999999,
+        "per_repeat_median_ms": [
+          0.5105,
+          0.46909999999999996,
+          0.46795,
+          0.4495,
+          0.46285
+        ],
+        "per_repeat_p95_ms": [
+          0.6676299999999998,
+          0.6140549999999999,
+          0.6476549999999999,
+          0.58632,
+          0.6218999999999999
+        ],
+        "n_calls_measured": 2500,
+        "torch_num_threads": 6,
+        "torch_num_interop_threads": 6,
+        "engine": "onednn",
+        "warnings_in_timed_loop": []
+      }
+    },
+    "int8": {
+      "1": {
+        "median_ms": 0.62825,
+        "std_ms_ddof1": 0.012129870155941495,
+        "p95_pooled_ms": 0.7255599999999998,
+        "per_repeat_median_ms": [
+          0.6551,
+          0.6271,
+          0.62825,
+          0.62755,
+          0.62925
+        ],
+        "per_repeat_p95_ms": [
+          0.7804149999999999,
+          0.690155,
+          0.7035399999999999,
+          0.6859949999999999,
+          0.7031849999999998
+        ],
+        "n_calls_measured": 2500,
+        "torch_num_threads": 1,
+        "torch_num_interop_threads": 6,
+        "engine": "onednn",
+        "warnings_in_timed_loop": []
+      },
+      "6": {
+        "median_ms": 0.63415,
+        "std_ms_ddof1": 0.058377624138020584,
+        "p95_pooled_ms": 0.8547199999999999,
+        "per_repeat_median_ms": [
+          0.73165,
+          0.63415,
+          0.6979500000000001,
+          0.6288499999999999,
+          0.58575
+        ],
+        "per_repeat_p95_ms": [
+          0.88198,
+          0.9005049999999999,
+          0.8433599999999998,
+          0.8360049999999998,
+          0.7853349999999999
+        ],
+        "n_calls_measured": 2500,
+        "torch_num_threads": 6,
+        "torch_num_interop_threads": 6,
+        "engine": "onednn",
+        "warnings_in_timed_loop": []
+      }
+    }
+  }
+}
