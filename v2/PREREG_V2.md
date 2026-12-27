@@ -185,3 +185,12 @@ Entries below were added after the lock at commit `141e98e`. They do not alter t
 8. **Clarification, INT8 (Section 8).** "Dynamic INT8" means `torch.ao.quantization.quantize_dynamic` applied to `nn.Linear` layers only, with dtype `torch.qint8`, on the `onednn` quantized engine. Convolution layers stay FP32.
 9. **Clarification, determinism (Section 9).** `set_seed` sets `torch.backends.cudnn.deterministic = True` and `torch.backends.cudnn.benchmark = False`.
 10. **Clarification, which numbers are official (Sections 0 and 9).** The official V2 results come from the local run (Windows 11, RTX 2050, `torch 2.14.1+cu126`). The `v2_02` Colab numbers are legacy: they used the earlier 4-class formula and may not match the local run bit for bit.
+11. 11. **Specification added, standard deviation (Sections 4 and 8).** Every standard deviation in this document, for seeds and for benchmark repeats, is the sample standard deviation (`numpy` `std` with `ddof = 1`). Mean and standard deviation are always reported together, as mean ± std.
+12. **Specification added, training loop (Section 6).**
+    (a) The best checkpoint is replaced only on strict improvement of DS1 validation 4-class macro-F1. A tie keeps the earlier checkpoint.
+    (b) Patience counts consecutive epochs without strict improvement. Training stops when this count reaches 7.
+    (c) The learning-rate scheduler steps once per epoch, after the training pass and before validation.
+    (d) All later steps use the best checkpoint, reloaded from memory. Its validation score is recomputed and must match the tracked score exactly, otherwise the run fails.
+    (e) Training loss is logged per epoch. It does not affect training.
+13. **Specification added, run procedure (Section 9).** An official run starts only from a clean tree of tracked files. Each run folder's manifest records the environment, the data SHA-256 and the SHA-256 of the stage-1 code files. A resumed run must use the same code, the same epochs and the same seeds. Stage 1 (`train_ablation.py`) produces no DS2 model outputs; DS2 is first used in `calibrate_and_eval.py` after the configuration and bias are fixed. Smoke runs (2 epochs, seed 42, 3000 DS1 training beats) are pipeline tests only and are excluded from all reported results.
+14. **Clarification, implementation (Section 4).** The precision, recall and F1 calls pass `average=None` explicitly. This changes no computed value. It removes dependence on the library's default averaging.
