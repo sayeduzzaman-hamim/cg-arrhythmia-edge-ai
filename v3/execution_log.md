@@ -86,3 +86,39 @@ Rule: each entry is written when its step is done. Outputs are referenced by fil
 - Commit bc5277c "Ignore v3_data (raw INCART data) in git", pushed to origin/main.
 - A stray file named "-files v3_data" (1307 bytes) appeared in the project root. Its content was pager help text from a mis-typed command during the terminal problem. Its exact cause is not confirmed. It was never tracked by git. It was deleted after inspection.
 - Checks after the fix: git check-ignore confirms v3_data/ is ignored; git ls-files v3_data returns nothing.
+
+### 11. Stage 1 (read-only listing)
+
+- Command: python -m v3.inspect_incart_metadata --stage 1
+- Result: 75 records. .hea, .dat, .atr 75 each. One extra file without extension (RECORDS).
+- Single-record test on I01: fs 257, 12 leads, 462600 samples (30 minutes), 2757 annotation symbols.
+- rdann readable for all 75 records (no error lines).
+- Unique lead names: AVF, AVL, AVR, I, II, III, V1 to V6. "ECG II" not present.
+- Output: v3/stage1_sig_names.txt.
+- Warnings: DeprecationWarning for rdann (accepted, see Known warnings).
+
+### 12. Lead II approval
+
+- File: v3/lead_II_names_approved.txt, dated 2026-12-28.
+- Approved names: II only. Reason: "II" is present in the Stage 1 list, "ECG II" is not.
+
+### 13. Stage 2 (metadata summary and raw comment dump)
+
+- Command: python -m v3.inspect_incart_metadata --stage 2
+- Before any output was written: SHA-256 of every .hea, .dat and .atr file was checked against v3/INCART_SHA256SUMS.txt, and the approval date and names were validated.
+- Note: this hashing reads the bytes of .dat files for integrity only. No signal samples are parsed or loaded.
+- Result: v3/incart_raw_comments.txt (8673 bytes) and v3/incart_metadata_summary.json.
+- Checks with Python (not PowerShell): see the one-line check run after Stage 2. The PowerShell JSON parser failed on the keys 'N' and 'n', which differ only in case. This is a tool limitation, not a data error.
+- Annotation symbols N and n are different symbols. The AAMI mapping in STEP-1B must treat them as separate symbols.
+- Patient IDs: raw comments contain patient lines (for example " patient 1"). Cluster counting is deferred to STEP-1B, as planned.
+
+### 16. Checks completed on 2026-12-28
+
+- [x] Checksum: 226 of 226 local files match PhysioNet SHA256SUMS.txt (mismatch 0, no extra files). Publisher files copied to v3/INCART_PHYSIONET_SHA256SUMS.txt and v3/INCART_README.txt.
+- [x] Patient count 32 (see entry 15).
+- [x] README read. Confirms 75 records, 32 patients, 12 leads, 257 Hz, over 175,000 annotations. Does not list symbol meanings; refers to standard PhysioBank definitions.
+- [x] Selection bias noted: CAD patients chosen for ischemia/ectopy; most had ventricular ectopy. For PREREG_V3 limitations.
+- [x] Gain varies per record (250 to 1100 adu/mV). Handled by per-beat z-score.
+- [ ] Meaning of symbols B and n: via wfdb ann_label_table (pending output).
+- [ ] Pollard et al. 2026 DOI (retry; 503 on 2026-12-28).
+- [ ] Novelty preprint reading (cited by INCART page).
