@@ -1,0 +1,375 @@
+=== RECORD I01 ===
+<age>: 65 <sex>: F <diagnoses> Coronary artery disease, arterial hypertension
+ patient 1
+ PVCs, noise
+
+=== RECORD I02 ===
+<age>: 65 <sex>: F <diagnoses> Coronary artery disease, arterial hypertension
+ patient 1
+ ventricular trigeminy, ventricular couplets
+
+=== RECORD I03 ===
+<age>: 59 <sex>: M <diagnoses> Acute MI
+ patient 2
+ ST elevation, PVCs
+
+=== RECORD I04 ===
+<age>: 59 <sex>: M <diagnoses> Acute MI
+ patient 2
+ bradycardia, tachycardia, PVCs, ventricular couplets, paroxysmal VT
+
+=== RECORD I05 ===
+<age>: 59 <sex>: M <diagnoses> Acute MI
+ patient 2
+ paroxysmal VT
+
+=== RECORD I06 ===
+<age>: 80 <sex>: M <diagnoses> Transient ischemic attack
+ patient 3
+ ST changes, PVCs
+
+=== RECORD I07 ===
+<age>: 80 <sex>: M <diagnoses> Transient ischemic attack
+ patient 3
+ PVCs, supraventricular triplets
+
+=== RECORD I08 ===
+<age>: 51 <sex>: F 
+ patient 4
+ ventricular bigeminy, ventricular couplets
+
+=== RECORD I09 ===
+<age>: 68 <sex>: M 
+ patient 5
+ ventricular couplets, ventricular escape beats, AV nodal block 2 degree Moebits 1
+
+=== RECORD I10 ===
+<age>: 68 <sex>: M 
+ patient 5
+ tachycardia, AV nodal block 2 degree Moebits 1, noise
+
+=== RECORD I11 ===
+<age>: 68 <sex>: M 
+ patient 5
+ PVCs, AV nodal block 2 degree Moebits 1
+
+=== RECORD I12 ===
+<age>: 39 <sex>: F 
+ patient 6
+ ST depression, ventricular couplets
+
+=== RECORD I13 ===
+<age>: 39 <sex>: F 
+ patient 6
+ PVCs
+
+=== RECORD I14 ===
+<age>: 39 <sex>: F 
+ patient 6
+ PVCs, baseline wander
+
+=== RECORD I15 ===
+<age>: 57 <sex>: M <diagnoses> Transient ischemic attack
+ patient 7
+ ST depression, PVCs
+
+=== RECORD I16 ===
+<age>: 64 <sex>: M <diagnoses> Transient ischemic attack
+ patient 8
+ right bundle branch block, polymorphic PVCs, noise
+
+=== RECORD I17 ===
+<age>: 64 <sex>: M <diagnoses> Transient ischemic attack
+ patient 8
+ bradycardia, PVCs, right bundle branch block,  
+
+=== RECORD I18 ===
+<age>: 18 <sex>: F 
+ patient 9
+ PVCs, numerous fusion beats
+
+=== RECORD I19 ===
+<age>: 18 <sex>: F 
+ patient 9
+ ventricular trigeminy, PVCs
+
+=== RECORD I20 ===
+<age>: 59 <sex>: F <diagnoses> Coronary artery disease, arterial hypertension, left ventricular hypertrophy
+ patient 10
+ ventricular couplets, fusion beats; APCs, atrial couplets, blocked APCs, paroxysmal supraventricular tachycardia
+
+=== RECORD I21 ===
+<age>: 59 <sex>: F <diagnoses> Coronary artery disease, arterial hypertension, left ventricular hypertrophy
+ patient 10
+ PVCs, APCs, atrial couplets, blocked APCs
+
+=== RECORD I22 ===
+<age>: 59 <sex>: F <diagnoses> Coronary artery disease, arterial hypertension, left ventricular hypertrophy
+ patient 10
+ paroxysmal VT, APCs, atrial couplets, blocked APCs
+
+=== RECORD I23 ===
+<age>: 52 <sex>: M <diagnoses> Earlier MI
+ patient 11
+ polymorphic PVCs, intraventricular block
+
+=== RECORD I24 ===
+<age>: 52 <sex>: M <diagnoses> Earlier MI
+ patient 11
+ PVCs,   ST depression
+
+=== RECORD I25 ===
+<age>: 66 <sex>: F <diagnoses> Sinus node dysfunction
+ patient 12
+ paroxysmal VT
+
+=== RECORD I26 ===
+<age>: 66 <sex>: F <diagnoses> Sinus node dysfunction
+ patient 12
+ ventricular couplets, paroxysmal supraventricular tachycardia
+
+=== RECORD I27 ===
+<age>: 60 <sex>: M 
+ patient 13
+ ventricular bigeminy, trigeminy, PVCs
+
+=== RECORD I28 ===
+<age>: 60 <sex>: M 
+ patient 13
+ PVCs on bradycardia
+
+=== RECORD I29 ===
+<age>: 41 <sex>: F 
+ patient 14
+ PVCs, couplets, paroxysmal VT, noise
+
+=== RECORD I30 ===
+<age>: 41 <sex>: F 
+ patient 14
+ VT
+
+=== RECORD I31 ===
+<age>: 41 <sex>: F 
+ patient 14
+ paroxysmal VT, baseline wander
+
+=== RECORD I32 ===
+<age>: 41 <sex>: F 
+ patient 14
+ ventricular bigeminy
+
+=== RECORD I33 ===
+<age>: 40 <sex>: M 
+ patient 15
+ PVCs, SVEBs,  supraventricular couplets
+
+=== RECORD I34 ===
+<age>: 40 <sex>: M 
+ patient 15
+ SVEBs, couplets,  paroxysmal supraventricular tachycardia with aberrated QRS
+
+=== RECORD I35 ===
+<age>: 38 <sex>: F <diagnoses> Coronary artery disease, arterial hypertension, left ventricular hypertrophy
+ patient 16
+ ventricular couplets, fusion beats on tachycardia
+
+=== RECORD I36 ===
+<age>: 38 <sex>: F <diagnoses> Coronary artery disease, arterial hypertension, left ventricular hypertrophy
+ patient 16
+ PVCs, ventricular couplets as bigeminy
+
+=== RECORD I37 ===
+<age>: 38 <sex>: F <diagnoses> Coronary artery disease, arterial hypertension, left ventricular hypertrophy
+ patient 16
+ PVCs on bradycardia
+
+=== RECORD I38 ===
+<age>: 60 <sex>: F <diagnoses> Coronary artery disease, arterial hypertension
+ patient 17
+ PVCs, couplets, triplets on tachycardia
+
+=== RECORD I39 ===
+<age>: 60 <sex>: F <diagnoses> Coronary artery disease, arterial hypertension
+ patient 17
+ PVCs and couplets on bradycardia
+
+=== RECORD I40 ===
+<age>: 66 <sex>: M <diagnoses> Transient ischemic attack
+ patient 18
+ PVCs, ventricular bigeminy, ST change
+
+=== RECORD I41 ===
+<age>: 66 <sex>: M <diagnoses> Transient ischemic attack
+ patient 18
+ PVCs, sinus arrhythmia, noise
+
+=== RECORD I42 ===
+<age>: 19 <sex>: M 
+ patient 19
+ PVCs, ventricular couplets, ventricular bigeminy, paroxysmal VT
+
+=== RECORD I43 ===
+<age>: 19 <sex>: M 
+ patient 19
+ PVCs, ventricular couplets, ventricular bigeminy, paroxysmal VT, ventricular rhythm
+
+=== RECORD I44 ===
+<age>: 53 <sex>: F <diagnoses> Coronary artery disease, arterial hypertension, left ventricular hypertrophy
+ patient 20
+ PVCs, paroxysmal VT
+
+=== RECORD I45 ===
+<age>: 53 <sex>: F <diagnoses> Coronary artery disease, arterial hypertension, left ventricular hypertrophy
+ patient 20
+ ventricular couplets
+
+=== RECORD I46 ===
+<age>: 53 <sex>: F <diagnoses> Coronary artery disease, arterial hypertension, left ventricular hypertrophy
+ patient 20
+ PVCs on tachycardia, fusion beats
+
+=== RECORD I47 ===
+<age>: 68 <sex>: F <diagnoses> Earlier MI
+ patient 21
+ PVCs on sinus arrhythmia, ventricular bigeminy
+
+=== RECORD I48 ===
+<age>: 68 <sex>: F <diagnoses> Earlier MI
+ patient 21
+ PVCs, ventricular couplets
+
+=== RECORD I49 ===
+<age>: 70 <sex>: M 
+ patient 22
+ PVCs on bradycardia, atrial fibrillation
+
+=== RECORD I50 ===
+<age>: 70 <sex>: M 
+ patient 22
+ PVCs, tachycardia, atrial fibrillation, ST depression
+
+=== RECORD I51 ===
+<age>: 56 <sex>: M 
+ patient 23
+ PVCs on tachycardia, bigeminy, trigeminy
+
+=== RECORD I52 ===
+<age>: 56 <sex>: M 
+ patient 23
+ PVCs on bradycardia, ventricular bigeminy
+
+=== RECORD I53 ===
+<age>: 56 <sex>: M 
+ patient 23
+ PVCs, ventricular couplets and R-on-T
+
+=== RECORD I54 ===
+<age>: 74 <sex>: M <diagnoses> Earlier MI
+ patient 24
+ PVCs, ventricular couplets, paroxysmal VT, noise
+
+=== RECORD I55 ===
+<age>: 74 <sex>: M <diagnoses> Earlier MI
+ patient 24
+ paroxysmal VT
+
+=== RECORD I56 ===
+<age>: 74 <sex>: M <diagnoses> Earlier MI
+ patient 24
+ PVCs , positional form and HR change 
+
+=== RECORD I57 ===
+<age>: 45 <sex>: F <diagnoses> Coronary artery disease, arterial hypertension
+ patient 25
+ fusion beats, ventricular couplets on tachycardia
+
+=== RECORD I58 ===
+<age>: 45 <sex>: F <diagnoses> Coronary artery disease, arterial hypertension
+ patient 25
+ PVCs on bradycardia
+
+=== RECORD I59 ===
+<age>: 49 <sex>: F 
+ patient 26
+ PVCs, ventricular couplets, ST elevation
+
+=== RECORD I60 ===
+<age>: 49 <sex>: F 
+ patient 26
+ ST elevation
+
+=== RECORD I61 ===
+<age>: 49 <sex>: F 
+ patient 26
+ positional changes, bradycardia
+
+=== RECORD I62 ===
+<age>: 58 <sex>: M <diagnoses> Acute MI
+ patient 27
+ ventricular rhythm, ST elevation
+
+=== RECORD I63 ===
+<age>: 58 <sex>: M <diagnoses> Acute MI
+ patient 27
+ PVCs
+
+=== RECORD I64 ===
+<age>: 58 <sex>: M <diagnoses> Acute MI
+ patient 27
+ PVCs, negative T
+
+=== RECORD I65 ===
+<age>: 58 <sex>: F 
+ patient 28
+ PVCs, couplets, paroxysmal VT, fusion beats on tachycardia
+
+=== RECORD I66 ===
+<age>: 58 <sex>: F 
+ patient 28
+ paroxysmal VT, noise
+
+=== RECORD I67 ===
+<age>: 58 <sex>: F 
+ patient 28
+ paroxysmal VT on tachycardia
+
+=== RECORD I68 ===
+<age>: 62 <sex>: M 
+ patient 29
+ PVCs, WPW
+
+=== RECORD I69 ===
+<age>: 62 <sex>: M 
+ patient 29
+ PVCs and ventricular couplets on bradycardia, WPW
+
+=== RECORD I70 ===
+<age>: 64 <sex>: M 
+ patient 30
+ SVEBs with wide QRS, WPW
+
+=== RECORD I71 ===
+<age>: 64 <sex>: M 
+ patient 30
+ paroxysmal atrial fibrillation, WPW, bundle-branch blocks
+
+=== RECORD I72 ===
+<age>: 73 <sex>: M <diagnoses> Coronary artery disease, arterial hypertension, left ventricular hypertrophy
+ patient 31
+ PVCs and couplets on tachycardia
+
+=== RECORD I73 ===
+<age>: 73 <sex>: M <diagnoses> Coronary artery disease, arterial hypertension, left ventricular hypertrophy
+ patient 31
+ PVCs on bradycardia, SVEBs, couplets
+
+=== RECORD I74 ===
+<age>: 66 <sex>: M <diagnoses> Earlier MI
+ patient 32
+ numerous fusion beats and PVCs on tachycardia
+
+=== RECORD I75 ===
+<age>: 66 <sex>: M <diagnoses> Earlier MI
+ patient 32
+ PVCs and paroxysmal VT on bradycardia
+
