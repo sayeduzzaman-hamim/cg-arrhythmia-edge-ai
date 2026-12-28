@@ -1,0 +1,7 @@
+wfdb_version: 7.0.0
+test_record: I01 (first entry in RECORDS)
+copied: I01.hea, I01.atr
+NOT copied: I01.dat
+rdheader: OK (fs=257, sig_name=['I', 'II', 'III', 'AVR', 'AVL', 'AVF', 'V1', 'V2', 'V3', 'V4', 'V5', 'V6'])
+rdann: OK (annotation symbols=2757)
+RESULT: PASS: rdheader and rdann work without the .dat file

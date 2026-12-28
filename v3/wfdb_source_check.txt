@@ -1,0 +1,22 @@
+wfdb_version: 7.0.0
+wfdb_package_dir: E:\cg-arrhythmia-edge-ai\.venv\Lib\site-packages\wfdb
+scope: direct calls inside rdheader/rdann and 1-level-deep wfdb module-level helpers
+
+[rdheader]
+defining_files: io\record.py
+direct_calls (7): WFDBArchive, _check_archive_read_args, _read_header_fields, _read_segment_headers, _record_from_header_fields, _split_path, is_archive_path
+one_level_deep_wfdb_helpers: _check_archive_read_args (io\record.py), _read_header_fields (io\record.py), _read_segment_headers (io\record.py), _record_from_header_fields (io\record.py), _split_path (io\_coreio.py), is_archive_path (io\archive.py)
+one_level_deep_wfdb_helper_calls (32): MultiRecord, Record, ValueError, WFDBArchive, _check_archive_read_args, _check_source_pn_dir, _decode_header_bytes, _fsspec_open, _get_sig_name, _get_sig_segments, _join_path, _parse_header_fields, _read_record_header, _resolve_pn_dir, _split_path, _stream_header, abspath, any, endswith, fspath, is_archive_path, isinstance, join, list, lower, partition, read, read_header, split, startswith, tuple, urlsplit
+
+[rdann]
+defining_files: io\annotation.py
+direct_calls (25): Annotation, ValueError, _check_archive_read_args, _is_missing_label, _load_archive_byte_pairs, _resolve_pn_dir, any, apply_range, array, check_read_inputs, deprecated_legacy_name, fspath, get_contained_labels, get_special_inds, interpret_defintion_annotations, is_archive_path, len, lists_to_int_arrays, load_byte_pairs, proc_ann_bytes, rdheader, rm_empty_indices, set_label_elements, split, standardize_custom_labels
+one_level_deep_wfdb_helpers: _check_archive_read_args (io\record.py), _is_missing_label (io\annotation.py), _load_archive_byte_pairs (io\annotation.py), _resolve_pn_dir (io\record.py), check_read_inputs (io\annotation.py), deprecated_legacy_name (io\_deprecation.py), get_special_inds (io\annotation.py), interpret_defintion_annotations (io\annotation.py), is_archive_path (io\archive.py), lists_to_int_arrays (io\annotation.py), load_byte_pairs (io\annotation.py), proc_ann_bytes (io\annotation.py), rdheader (io\record.py), rm_empty_indices (io\annotation.py)
+one_level_deep_wfdb_helper_calls (56): ValueError, WFDBArchive, _TruncatedAnnotationFile, _check_archive_read_args, _check_source_pn_dir, _fsspec_open, _is_internal_call, _read_header_fields, _read_segment_headers, _record_from_header_fields, _split_path, _stream_annotation, _warn_at_caller, add, any, append, array, currentframe, endswith, enumerate, float, fromfile, fspath, fullmatch, function, get_version, header_file_name, int, int64, is_archive_path, is_integer, isinstance, isnan, join, len, lower, match, open, parse_label, proc_core_fields, proc_extra_field, range, reshape, rm_last, rstrip, set, split, startswith, tolist, tuple, union, update_extra_fields, urlsplit, where, wraps, zip
+
+INFO (expected file I/O, not a signal-loading flag):
+open
+
+FLAGS:
+- fromfile
+STATUS: UNVERIFIED (flags raised)
