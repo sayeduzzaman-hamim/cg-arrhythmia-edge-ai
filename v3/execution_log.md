@@ -80,3 +80,9 @@ Rule: each entry is written when its step is done. Outputs are referenced by fil
 
 ## Known warnings (accepted for STEP-1A)
 - dl_database and rdann are deprecated in wfdb 7.0.0. The version is pinned. Migration would need a new change request and a new audit.
+### 10. .gitignore fix and a stray file
+
+- .gitignore: added "v3_data/" (line 28). The commit also removed a comment line "# Python & Env". This does not change any ignore rule.
+- Commit bc5277c "Ignore v3_data (raw INCART data) in git", pushed to origin/main.
+- A stray file named "-files v3_data" (1307 bytes) appeared in the project root. Its content was pager help text from a mis-typed command during the terminal problem. Its exact cause is not confirmed. It was never tracked by git. It was deleted after inspection.
+- Checks after the fix: git check-ignore confirms v3_data/ is ignored; git ls-files v3_data returns nothing.
