@@ -1,0 +1,82 @@
+# STEP-1A execution log
+
+Purpose: a dated, factual record of what was run, what was seen, and what was decided.
+Rule: each entry is written when its step is done. Outputs are referenced by file name.
+
+## Environment
+- Machine: Windows 11, PyCharm project at E:\cg-arrhythmia-edge-ai
+- Python environment: .venv
+- wfdb version: 7.0.0 (full list in v3/env_stage1a.txt)
+
+## Gate status
+- G0 (STEP-0): locked before this log.
+- STEP-1A: no formal "ACCEPTED: STEP-1A" line was written before the download.
+  Process deviation, recorded as it happened: the download ran before the gate line.
+- Decisions D1.2 to D1.4 are proposals reviewed by the audit (Claude).
+  The user chose to proceed without a formal ACCEPTED line.
+
+## Decision D1.4 (fromfile flag, reviewed exception)
+- Reason: v3/wfdb_source_check.txt flags "fromfile". The status stays UNVERIFIED by design.
+- Evidence:
+  - fromfile is called in wfdb/io/annotation.py.
+  - The two enclosing functions are load_byte_pairs (line 2656) and _load_archive_byte_pairs (line 2699).
+  - Both read annotation files (extension "atr").
+  - The signal reader in wfdb/io/_signal.py is not reached from rdheader or rdann (one-level AST check).
+  - v3/no_dat_check.txt: rdheader and rdann pass on record I01 without its .dat file.
+- Allowed claim: "No .dat (signal) loading detected by the no-dat test on record I01. The one AST flag is an annotation byte reader."
+- Not allowed: "zero signal loading".
+
+## Log
+
+### 1. wfdb installed
+- Command: pip install "wfdb[cloud]"
+- Result: installed. wfdb 7.0.0 with extra packages (boto3, aiohttp, physionet).
+
+### 2. RECORDS file created
+- Command: python -c "import wfdb; wfdb.dl_files('incartdb', 'v3_data/incart', ['RECORDS'])"
+- Result: RECORDS created by wfdb (299 bytes). First entries: I01, I02, I03, I04, I05.
+- Note: this resolves Prerequisite B. RECORDS was not written by hand.
+
+### 3. Full download
+- Command: python -c "import wfdb; wfdb.dl_database('incartdb', 'v3_data/incart')"
+- Result: finished with no error.
+- Warning: DeprecationWarning, dl_database is deprecated (use download_records).
+- File counts: .hea 75, .dat 75, .atr 75.
+
+### 4. Guard test
+- Command: python -c "import v3.guard_stage1a, wfdb; wfdb.rdrecord('test')"
+- Expected: RuntimeError "signal loading forbidden in STEP-1A".
+- Result: as expected.
+
+### 5. AST source check
+- Command: python -m v3.check_wfdb_calls
+- Result: FLAGS: fromfile. STATUS: UNVERIFIED. Handled by D1.4 above.
+
+### 6. No-dat test on record I01
+- Command: python -m v3.check_no_dat_needed
+- Result: PASS. rdheader OK (fs=257, 12 leads). rdann OK (2757 symbols).
+- Warning: rdann is deprecated (use read_annotations). Accepted for STEP-1A.
+
+### 7. Hash file
+- Command: WriteAllLines with UTF-8 encoding without BOM, over v3_data/incart files sorted by name.
+- Problem found: the first version was written with a UTF-8 BOM (bytes EF BB BF). Stage 2 reads plain UTF-8, so the first hash line would have failed.
+- Fix: rewritten without BOM. First byte is 0x39.
+- Expected line count: 226 (75 x 3 + RECORDS). Recheck after rewrite.
+
+### 8. Environment lock
+- Command: pip freeze | Set-Content -Encoding ascii v3\env_stage1a.txt
+
+### 9. Commit and push
+- Commit: 599c0c8 "STEP-1A: audit trail (guard, AST check, no-dat check, hashes, env lock)"
+- Push: b48bf69..599c0c8 main -> main
+- Files: 9 (inspect script, guard, AST check, no-dat check, __init__, two check outputs, hash file, env lock).
+
+## Not yet done
+- v3/lead_II_names_approved.txt: not created.
+- Stage 1: not run.
+- Stage 2: not run.
+- v3/literature_log.md: not created.
+- Optional hardening: change encoding to utf-8-sig when reading the hash file, RECORDS, and the approval file.
+
+## Known warnings (accepted for STEP-1A)
+- dl_database and rdann are deprecated in wfdb 7.0.0. The version is pinned. Migration would need a new change request and a new audit.
