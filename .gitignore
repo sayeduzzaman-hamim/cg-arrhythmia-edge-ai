@@ -1,4 +1,4 @@
-# Python & Env
+
 .venv/
 venv/
 __pycache__/
@@ -24,3 +24,5 @@ Thumbs.db
 .DS_Store
 
 v2_artifacts/
+
+v3_data/
