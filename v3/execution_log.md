@@ -122,3 +122,23 @@ Rule: each entry is written when its step is done. Outputs are referenced by fil
 - [ ] Meaning of symbols B and n: via wfdb ann_label_table (pending output).
 - [ ] Pollard et al. 2026 DOI (retry; 503 on 2026-12-28).
 - [ ] Novelty preprint reading (cited by INCART page).
+
+### 17. Symbol meanings and proposed AAMI mapping (2026-12-28)
+
+- Source for meanings: installed wfdb 7.0.0 table (wfdb.io.annotation.ann_label_table). The PhysioBank annotations web page returned 404 on 2026-12-28, so it is not cited.
+- B = Left or right bundle branch block (1 beat). n = Supraventricular escape beat (32). + = Rhythm change (12, not a beat).
+- Proposed rule: use the same AAMI lists as V2 (N: N, L, R, e, j; S: A, a, J, S; V: V, E; F: F; Q: Q, /, f). Symbols not in these lists are excluded from classes and their counts are reported.
+- Proposed classes for INCART: N = N, R, j (153,676); S = A, S (1,960); V = V (20,013); F = F (219); Q = Q (6, descriptive only); excluded = +, B, n (45). Total 175,919.
+- Sensitivity analysis (pre-specified in PREREG_V3 when written): map n to N.
+- Status: PROPOSED, pending user acceptance and PREREG_V3 lock.
+### 18. Pollard et al. 2026: publication check (2026-12-28)
+
+- DOI https://doi.org/10.1038/s44360-026-00096-z returned HTTP 503 from Springer Nature ("Backend is unhealthy") on 2026-12-28. Not resolved yet.
+- Interim check: PMC article PMC13641116, opened on 2026-12-28.
+  - Title: PhysioNet As A Global Platform for Biomedical Research
+  - Authors: Tom Pollard, Benjamin Moody, Li-wei Lehman, Brian Gow, Chrystinne Fernandes, Chen Xie, Alistair Johnson, Roger Mark, Thomas Heldt
+  - Journal: Nature Health, 2026 Mar 26; 1(8): 792-795
+  - DOI printed on the PMC page: 10.1038/s44360-026-00096-z (same DOI)
+  - PMC marks it as an author manuscript in "final edited form" of the publisher's article.
+  - Its reference list includes Moody and Mark 2001 (IEEE EMB Magazine 20: 45-50) and Goldberger et al. 2000 (Circulation 101: e215-e220). These match literature rows 1 and 3. Each still needs its own DOI check.
+- Status: UNVERIFIED. Publication is confirmed by PMC, but the locked rule requires the DOI to resolve. Not blocking for PREREG_V3, because the dataset DOI 10.13026/C2V88N was verified on the PhysioNet page. Needed before manuscript citation.
