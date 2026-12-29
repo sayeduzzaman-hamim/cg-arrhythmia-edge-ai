@@ -6,7 +6,7 @@ Each decision has a status. Only the user changes a status (PROPOSED to ACCEPTED
 Locked in STEP-0 (ACCEPTED: STEP-0). Not repeated here.
 
 ## D0.7 (amends D0.2, D0.4, D0.5, D0.6)
-Status: PROPOSED. Change to ACCEPTED with the date when the user accepts.
+Status: ACCEPTED on 2026-12-29 by user.
 
 ### 1. Primary contribution
 Cost of next-beat RR information (post_rr) under zero-shot transfer, MIT-BIH DS1 to INCART, annotation-based beats.
@@ -26,7 +26,7 @@ The 256-sample window still contains 128 samples after the R-peak (about 0.36 s 
   (a) interval excludes 0 and diff1 >= 0.02: cost established at or above threshold.
   (b) interval excludes 0 and |diff1| < 0.02: detectable but below threshold.
   (c) interval includes 0: no detectable cost at this precision. No claim of absence is made.
-- Direction: two-sided.
+- Direction: two-sided. No direction is assumed.
 - H2 success: interval upper bound < 0 and mean diff2 <= -0.01.
 
 ### 3. Demoted to secondary (descriptive, not confirmatory)
@@ -38,7 +38,10 @@ The 256-sample window still contains 128 samples after the R-peak (about 0.36 s 
 - Training: annotation-based DS1, unchanged.
 - Test on INCART: beats located by wfdb.processing.xqrs_detect.
 - Detector input rate: 360 Hz. Parameters: library defaults, fixed before any INCART run, recorded in the run manifest.
-- Matching: detection within +/-150 ms of an annotation.
+- Matching: detection within +/-150 ms of an annotation, implemented with wfdb.processing.compare_annotations.
+- window_width = 54 samples at 360 Hz (150 ms). The docstring says it is the maximum absolute difference permitted, so the window is inclusive (|difference| <= 54).
+- One-to-one matching rule: NOT YET CONFIRMED. Must be confirmed from the Comparator class docstring before PREREG_V3 is locked.
+- Detector learning: learn=True uses only the record's own signal, no labels. For each record, log whether learning succeeded or the default configuration was used.
 - RR features in code C come from detected R-peaks. The first and last detection of each record are dropped.
 - Two metric sets are reported:
   (i) matched-beat metrics: only matched beats are used; missed annotations and unmatched detections are not counted.
@@ -50,6 +53,7 @@ The 256-sample window still contains 128 samples after the R-peak (about 0.36 s 
 - Primary: N = N, R, j, B; S = A, S; V = V; F = F; Q = descriptive only; excluded = +, n.
 - Sensitivity: n mapped to N.
 - Symbol meanings: installed wfdb 7.0.0 table.
+- B mapped to N accepted on 2026-12-29 (see execution_log entry 19).
 
 ### 6. Data handling
 - INCART resampled from 257 Hz to 360 Hz. Annotation sample indices scaled by 360/257 and rounded.
