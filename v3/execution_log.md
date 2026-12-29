@@ -142,3 +142,19 @@ Rule: each entry is written when its step is done. Outputs are referenced by fil
   - PMC marks it as an author manuscript in "final edited form" of the publisher's article.
   - Its reference list includes Moody and Mark 2001 (IEEE EMB Magazine 20: 45-50) and Goldberger et al. 2000 (Circulation 101: e215-e220). These match literature rows 1 and 3. Each still needs its own DOI check.
 - Status: UNVERIFIED. Publication is confirmed by PMC, but the locked rule requires the DOI to resolve. Not blocking for PREREG_V3, because the dataset DOI 10.13026/C2V88N was verified on the PhysioNet page. Needed before manuscript citation.
+
+### 19. AAMI mapping for INCART (supersedes the B exclusion in entry 17)
+
+- Source of symbol meanings: installed wfdb 7.0.0 table (wfdb.io.annotation.ann_label_table). The PhysioBank web page was not reachable (404 on 2026-12-28).
+- Counts (Stage 2 summary, annotation_symbol_counts): N 150410, R 3174, j 92, B 1, A 1944, S 16, V 20013, F 219, Q 6, + 12, n 32. Total 175919.
+- Primary mapping (decision_log.md, D0.7 section 5):
+  - N = N, R, j, B (count 153677)
+  - S = A, S (count 1960)
+  - V = V (count 20013)
+  - F = F (count 219)
+  - Q = Q (count 6), descriptive only
+  - Excluded: + (rhythm change, not a beat), n (supraventricular escape, not an AAMI class)
+- Sensitivity (secondary): n mapped to N.
+- Change from entry 17: B moved from excluded to N. Reason: B means left or right bundle branch block. AAMI class N already includes L and R beats, so B belongs with them. The effect is one beat.
+- Cross-check: Ayub & Mosleh's INCART N count is 153677, which equals our N without B plus one. Their mapping and this one agree.
+- Status: PROPOSED until the user accepts it. Date of acceptance: ____.

@@ -1,0 +1,61 @@
+# V3 decision log
+
+Each decision has a status. Only the user changes a status (PROPOSED to ACCEPTED).
+
+## D0.1 to D0.6
+Locked in STEP-0 (ACCEPTED: STEP-0). Not repeated here.
+
+## D0.7 (amends D0.2, D0.4, D0.5, D0.6)
+Status: PROPOSED. Change to ACCEPTED with the date when the user accepts.
+
+### 1. Primary contribution
+Cost of next-beat RR information (post_rr) under zero-shot transfer, MIT-BIH DS1 to INCART, annotation-based beats.
+Arms, same CNN waveform branch and training protocol:
+- FULL: pre_rr, post_rr, local_rr, rr_ratio
+- NOLOOK: pre_rr, local_rr, rr_ratio
+The 256-sample window still contains 128 samples after the R-peak (about 0.36 s at 360 Hz). NOLOOK removes next-beat RR only. It is not a fully causal model. The claim is limited to next-beat RR.
+
+### 2. Primary family: m = 2, family-wise alpha = 0.05
+- H1: diff1 = macro-F1(FULL) minus macro-F1(NOLOOK), INCART, 4-class, primary mapping. Practical threshold: 0.02.
+- H2: diff2 = ECE(calibrated FULL) minus ECE(uncalibrated FULL), INCART. Temperature fitted per seed on DS1-Val only. Practical threshold: -0.01.
+- Interval: two-sided percentile bootstrap, B = 10000, per-hypothesis level 97.5% (alpha/m = 0.025).
+- Resampling unit: INCART patient (32 clusters). The same patient resample is applied to both arms and all seeds.
+- Statistic: mean over 10 seeds of the paired difference.
+- Scope note: this interval reflects patient sampling only. Seed-to-seed variation is reported separately as an across-seed t-interval (10 seeds, df = 9, t = 2.262). Both are reported side by side. The primary claim uses the bootstrap interval.
+- Outcome rules (pre-declared):
+  (a) interval excludes 0 and diff1 >= 0.02: cost established at or above threshold.
+  (b) interval excludes 0 and |diff1| < 0.02: detectable but below threshold.
+  (c) interval includes 0: no detectable cost at this precision. No claim of absence is made.
+- Direction: two-sided.
+- H2 success: interval upper bound < 0 and mean diff2 <= -0.01.
+
+### 3. Demoted to secondary (descriptive, not confirmatory)
+- FULL vs CNN-only and FULL vs RR-only MLP (previously D0.4 H1a and H1b).
+- Random Forest benchmark (D0.6 unchanged).
+- Per-class Se and +P at full coverage, four AAMI classes.
+
+### 4. Beat-source sensitivity (secondary, code C)
+- Training: annotation-based DS1, unchanged.
+- Test on INCART: beats located by wfdb.processing.xqrs_detect.
+- Detector input rate: 360 Hz. Parameters: library defaults, fixed before any INCART run, recorded in the run manifest.
+- Matching: detection within +/-150 ms of an annotation.
+- RR features in code C come from detected R-peaks. The first and last detection of each record are dropped.
+- Two metric sets are reported:
+  (i) matched-beat metrics: only matched beats are used; missed annotations and unmatched detections are not counted.
+  (ii) end-to-end metrics: missed annotations count as false negatives; unmatched detections go to a separate false-detection rate and are excluded from class metrics.
+- Gate on DS1-Val (5 records) before any INCART run: sensitivity and PPV both >= 0.99 at +/-150 ms. The gate uses no INCART labels or outputs. If the gate fails, code C is not run on INCART and the failure is reported.
+- Code C does not change the primary family.
+
+### 5. Label mapping
+- Primary: N = N, R, j, B; S = A, S; V = V; F = F; Q = descriptive only; excluded = +, n.
+- Sensitivity: n mapped to N.
+- Symbol meanings: installed wfdb 7.0.0 table.
+
+### 6. Data handling
+- INCART resampled from 257 Hz to 360 Hz. Annotation sample indices scaled by 360/257 and rounded.
+- A logged R-peak alignment check runs before any model.
+
+### 7. Stop rules
+- No INCART model inference before PREREG_V3 is committed and the OSF timestamp exists.
+- No change to the primary analysis after INCART outputs exist.
+- DS1-Val (5 records) is used only for code smoke tests and the detector gate. No power-based go/no-go decision.
