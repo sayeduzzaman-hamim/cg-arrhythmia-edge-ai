@@ -63,3 +63,10 @@ The 256-sample window still contains 128 samples after the R-peak (about 0.36 s 
 - No INCART model inference before PREREG_V3 is committed and the OSF timestamp exists.
 - No change to the primary analysis after INCART outputs exist.
 - DS1-Val (5 records) is used only for code smoke tests and the detector gate. No power-based go/no-go decision.
+
+## Correction note C1 (2026-12-30). A record of facts, not a decision
+- D0.1 to D0.6: original text NOT RECOVERED. Remote refs and full remote history at ab0ef65 were searched; local reflog, stashes, editor history and chats were not. Their contents must not be reconstructed.
+- D0.7 section 4 says the window is inclusive (|difference| <= 54). That is wrong for wfdb 7.0.0: compare() matches only |difference| < window_width, so 54 accepts at most 53 samples. Tested by the auditor on the PyPI wheel; the local environment is not yet verified. The approved parameter stays 54 until the owner changes it.
+- Matching is one-to-one (greedy, in sample order; inputs must be sorted). The source for this is compare(), not the class docstring.
+- Known D0.7 defects, not yet resolved: DS1-Val use in section 2 contradicts section 7; H1 has no rule for a negative result beyond the threshold; the header says D0.6 is amended while section 3 says unchanged.
+- D0.8, if present above, remains PROPOSED. See PROTOCOL_PROPOSALS.md.

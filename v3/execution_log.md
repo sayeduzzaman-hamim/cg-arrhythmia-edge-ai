@@ -158,3 +158,10 @@ Rule: each entry is written when its step is done. Outputs are referenced by fil
 - Change from entry 17: B moved from excluded to N. Reason: B means left or right bundle branch block. AAMI class N already includes L and R beats, so B belongs with them. The effect is one beat.
 - Cross-check: Ayub & Mosleh's INCART N count is 153677, which equals our N without B plus one. Their mapping and this one agree.
 - Status: PROPOSED until the user accepts it. Date of acceptance: ____.
+
+### 22. Reconciliation and limitations (2026-12-30)
+- Entry 19: B to N was accepted on 2026-12-29 (decision_log.md D0.7, commit ab0ef65). Its PROPOSED line is superseded.
+- The "Not yet done" list is superseded by entries 11 to 13. The open box for symbols B and n is resolved by entry 17. The B exclusion in entry 17 is superseded by entry 19.
+- Entries 14, 15 and 20 were not in the history at ab0ef65. Any entry marked "recorded late" is a later write-up, not an original record. The ab0ef65 commit message names entry 20 but did not contain it.
+- Guard limitation: v3/guard_stage1a.py rebinds only wfdb.rdrecord. rdsamp, read_record and module-level rdrecord are not blocked. The AST flag list also misses the real loader _rd_segment. No evidence was found that STEP-1A loaded signals. Proposed correction: replace name patching with a sys.addaudithook check that refuses to open .dat files under the INCART folder, tested against each loader before it is relied on.
+- Hash verification depends on line endings: DATA_ENV_LOCK.json and 38 of 47 files in v2/results/SHA256SUMS.txt match only with CRLF. Verify with CRLF; locked files are not rewritten.
