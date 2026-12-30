@@ -1,37 +1,40 @@
-# ECG Arrhythmia Edge AI (AAMI Inter-Patient Protocol)
+# ECG Arrhythmia Classification Research (MIT-BIH and INCART)
 
-Reproducible end-to-end deep learning framework for MIT-BIH Arrhythmia classification under the strict **AAMI Inter-Patient Split** (DS1 for training/validation, DS2 for unseen patient evaluation), combining rhythm-aware modeling, explainability (Grad-CAM), spectral ablation, and CPU edge-deployment benchmarking.
+This repository holds three generations of work. Their numbers are not comparable, and only V2 and V3 follow a written protocol.
 
-## Pipeline & Notebooks
-- `01_signal_preprocessing.ipynb`: Zero-phase Butterworth bandpass filtering (0.5–40 Hz) and normalization.
-- `02_aami_dataset_creation.ipynb`: DS1/DS2 segmentation (256-sample windows) and compressed `.npz` export to Google Drive.
-- `03_baseline_1d_cnn.ipynb`: Morphology-only 1D-CNN baseline with clipped class weights.
-- `04_dual_branch_resnet_rr.ipynb`: Dual-branch 1D-ResNet + RR-interval rhythm fusion (`Pre-RR`, `Post-RR`, `Local-RR`, `RR-Ratio`) with Focal Loss.
-- `05_improved_dual_branch_calibration.ipynb`: Negative ablation run (SE-ResNet + augmentation + unconstrained calibration) — discarded due to DS2 minority-class regression.
-- `06_step4_calibration_and_xai.ipynb`: Frozen Step 4 temperature/bias calibration under recall constraints + 1D Grad-CAM explainability.
-- `07_repo_readme_and_audit.ipynb`: Google Drive artifact audit for `data/`, `models/`, `figures/`, and `results/`.
-- `08_hybrid_1d_2d_stft_rr_teacher.ipynb`: Tri-Branch ablation adding on-the-fly 2D STFT Spectrogram CNN (`174.5K` params) to test spectral impact on `V` and `F` beats.
-- `09_edge_ai_benchmark_and_quantization.ipynb`: Single-beat CPU latency benchmark, Dynamic INT8 quantization, and TorchScript (`.pt`) export of the best balanced model (Step 6).
+| Generation | Status | Where |
+|---|---|---|
+| V1 | Legacy exploratory notebooks. Not valid as headline results. | `01` to `09` notebooks |
+| V2 | Completed MIT-BIH study with a locked plan. DS2 had been viewed before the lock. | `v2/` |
+| V3 | External evaluation on INCART, in preparation. No INCART model inference has been run. No `PREREG_V3` exists yet. | `v3/` |
 
-## Verified Ablation Results (Unseen AAMI DS2)
+## V2 summary (see `v2/REPORT_V2.md`)
 
-| Stage / Model | Accuracy | S Recall | S F1 | V Recall | V F1 | F Recall | Macro F1 | Status |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| Step 3: Baseline 1D-CNN (Morphology Only) | 86.38% | 3.97% | 0.0420 | 92.20% | 0.7123 | — | 0.3367 | Baseline |
-| Step 4: Dual-Branch ResNet + RR + Focal | 83.48% | **73.82%** | 0.3893 | 93.07% | 0.7297 | 3.09% | 0.4070 | Strong Recall |
-| Step 5: SE-ResNet + Aug + Unconstrained Calib. | 91.62% | 0.05% | 0.0011 | 41.68% | 0.5742 | 0.00% | 0.3062 | Discarded (Negative) |
-| **Step 6: Step 4 + Constrained Calibration** | **88.50%** | 64.56% | **0.4742** | 93.26% | **0.7523** | 2.58% | **0.4354** | **Best Balanced (Primary)** |
-| Step 8: Tri-Branch (1D + 2D STFT + RR) | 84.31% | 37.45% | 0.3411 | **96.49%** | 0.7291 | **13.92%** | 0.4030 | Spectral Ablation (`V`/`F` gain) |
+- Splits are record-wise disjoint. They are not fully patient-wise: records 201 (training) and 202 (DS2 test) come from the same subject. The effect on results has not been measured.
+- DS2 is a re-evaluation on previously viewed data, not a blind test.
+- Selected model D, uncalibrated, 5 seeds: DS2 4-class macro-F1 0.6234 +/- 0.0228. Per-class F1: N 0.9734, S 0.5871, V 0.9058, F 0.0275.
+- H1 was supported under a sign-consistency rule, which is not a significance test. H2 was not supported.
+- The calibrated arm was infeasible for 4 of 5 seeds, so calibration was not fairly tested.
+- CPU benchmark is a laptop proxy, forward pass only (FP32 median 0.552 ms; dynamic INT8 was slower). It is not a microcontroller or end-to-end latency figure.
+- The RR feature `post_rr` needs the next beat.
 
-## Edge AI Deployment Benchmark (Step 6 Primary Model — CPU Single-Beat)
+## V1 legacy results (do not cite)
 
-| Variant | Parameters | Model Size | CPU Latency / Beat | DS2 Accuracy | DS2 Macro F1 |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **FP32 (TorchScript Export)** | **139,493 (~0.14M)** | **0.556 MB** | **1.846 ms** | 88.50% | 0.4354 |
-| INT8 (Dynamic Linear Quant.) | 139,493 (~0.14M) | 0.525 MB | 2.287 ms | **88.54%** | **0.4356** |
+Known problems:
 
-## Key Research Takeaways
-- **Rhythm Fusion Breakthrough:** Adding 4 RR-interval features resolved the morphology-only blind spot on `S (SVEB)` beats (recall jumped from `3.97%` to `73.82%`).
-- **Constrained Calibration & XAI:** Freezing Step 4 and applying recall-constrained bias tuning achieved the best overall balance (`Macro F1: 0.4354`), while 1D Grad-CAM verified physiological focus on QRS and T-wave regions.
-- **Time-Frequency Trade-off:** On-the-fly 2D STFT features boosted `V` recall to `96.49%` and increased `F (Fusion)` recall by >5× (`2.58%` → `13.92%`), though at the cost of `S` recall.
-- **Real-Time Edge Readiness:** At **0.56 MB** and **1.85 ms/beat** on standard CPU, the primary model runs >300× faster than real-time cardiac intervals (600–1000 ms/beat).
+- Training and validation were split by beat, so the same records appear on both sides.
+- DS2 results influenced model selection, so DS2 was not unseen.
+- `local_rr` (and therefore `rr_ratio`) averages a window that includes up to five future RR intervals, and `post_rr` uses the next beat. These results are not real-time and not next-beat-only.
+- The 0.4354 macro-F1 is a 5-class average that includes Q with F1 = 0. The other macro-F1 values were not re-checked.
+- The fitted temperature was 1.0000, so temperature scaling changed nothing. The calibration effect came from class biases.
+- Latency was measured on random input, forward pass only. No real-time claim is supported.
+
+| Stage / Model | Accuracy | S Recall | S F1 | V Recall | V F1 | F Recall | Macro F1 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Step 3: 1D-CNN, morphology only | 86.38% | 3.97% | 0.0420 | 92.20% | 0.7123 | - | 0.3367 |
+| Step 4: ResNet + RR + focal | 83.48% | 73.82% | 0.3893 | 93.07% | 0.7297 | 3.09% | 0.4070 |
+| Step 5: SE-ResNet + augmentation (discarded) | 91.62% | 0.05% | 0.0011 | 41.68% | 0.5742 | 0.00% | 0.3062 |
+| Step 6: Step 4 + constrained bias | 88.50% | 64.56% | 0.4742 | 93.26% | 0.7523 | 2.58% | 0.4354 |
+| Step 8: 1D + 2D STFT + RR | 84.31% | 37.45% | 0.3411 | 96.49% | 0.7291 | 13.92% | 0.4030 |
+
+Step 6 export (139,493 parameters): FP32 0.556 MB, 1.846 ms; dynamic INT8 0.525 MB, 2.287 ms.
