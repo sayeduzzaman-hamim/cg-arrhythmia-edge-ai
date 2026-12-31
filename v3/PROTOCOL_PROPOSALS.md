@@ -61,3 +61,7 @@ Recommended: window_width = 55. wfdb 7.0.0 uses strict "<", so 55 accepts differ
 ## P12. Metrics
 Primary: 4-class macro-F1 (H1), ECE (H2).
 Secondary (descriptive): N/S/V macro-F1, per-class Se, +P, F1 and support, per-patient table, NLL, Brier, across-seed t-interval, n-to-N sensitivity, code C, Random Forest, CNN-only, RR-only.
+
+
+## Status update 2026-12-31
+The header above is historical. These proposals were accepted, some in revised form, in decision_log.md D0.9 and amended by D0.10.

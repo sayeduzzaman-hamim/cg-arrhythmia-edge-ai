@@ -6,7 +6,7 @@ This repository holds three generations of work. Their numbers are not comparabl
 |---|---|---|
 | V1 | Legacy exploratory notebooks. Not valid as headline results. | `01` to `09` notebooks |
 | V2 | Completed MIT-BIH study with a locked plan. DS2 had been viewed before the lock. | `v2/` |
-| V3 | External evaluation on INCART, in preparation. No INCART model inference has been run. No `PREREG_V3` exists yet. | `v3/` |
+| V3 | External evaluation on INCART, in preparation. `PREREG_V3` is drafted, not yet registered. No INCART model inference has been run. | `v3/` |
 
 ## V2 summary (see `v2/REPORT_V2.md`)
 

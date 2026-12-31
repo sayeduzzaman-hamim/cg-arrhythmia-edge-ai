@@ -24,3 +24,7 @@ Status words: DOC-FIXED = corrected in documents; PROPOSAL = waiting for owner a
 | AUD-16 | Low | Full training mapping not written | P10 | PROPOSAL |
 | AUD-17 | Low | Reproducibility gaps (line endings, wfdb version) | Line-ending rule recorded in execution log | DOC-FIXED, OPEN |
 | TECH-G | - | Stage 1A guard can be bypassed | Limitation recorded; replacement proposed | DOC-FIXED, CODE |
+
+
+## Status update 2026-12-31 (the table above is as of 2026-12-30)
+AUD-01, 03, 05, 06, 08, 11, 12, 15, 16: addressed. AUD-04 (zero-support count), 07 (offset report), 09: addressed in D0.10 changes. AUD-02: PREREG and code exist; D0.1 to D0.6 stay unrecovered. AUD-10, AUD-17 and the STEP-1A guard: open. AUD-14: reconciled by log entries 22 and 23.

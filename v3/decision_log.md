@@ -79,3 +79,14 @@ Status: ACCEPTED on 2026-12-31 by user.
 - P7 revised (amends the D0.7 arm description): both arms use the same architecture and the V2 recipe. NoPostRR sets the standardised post_rr input to 0 (the DS1-Train mean) in training, validation and test.
 - P10 revised: MIT-BIH uses the locked V2 npz unchanged. The INCART rules of P10 apply, and INCART RR features are standardised with the DS1-Train mean and std.
 - Implementation details, to be restated in PREREG_V3 and changeable only before it is locked: temperature fitted as in V2 (bounded search 0.05 to 10); ECE bins are [k/15, (k+1)/15) with 1.0 in the last bin; bootstrap generator seed 20261231; percentile interval 1.25 to 98.75.
+
+
+## D0.10 (after the pre-registration technical review)
+Status: ACCEPTED on 2026-12-31. Basis: the owner's preferences for A1 to A7 and his written permission to implement the changes.
+- A1: Random Forest, CNN-only and RR-only comparisons are removed. This amends D0.7 section 3 and D0.9 (P12). Reason: they are not needed for H1 or H2. No INCART signal had been processed.
+- A2: secondary claims are narrowed to what the code produces; per-arm detector metrics are added.
+- A3: the annotation-centering difference is disclosed and descriptive QRS offsets are reported (P10). Windows are not re-centred.
+- A4: the patient comments and data checksum list are frozen; saved predictions are never reused.
+- A5: bootstrap replicates without a class are counted (P5).
+- A6: the Ayub and Mosleh reference is given with title, authors, venue and the page where it is listed.
+- A7: documentation is reconciled by additions only.

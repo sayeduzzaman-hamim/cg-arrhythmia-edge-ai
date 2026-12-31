@@ -38,7 +38,8 @@ ARMS = ["FULL", "NoPostRR"]
 WINDOW = 55
 BEATS = set("NLRBAaJSVrFejnE/fQ?")
 FROZEN = ["v3/PREREG_V3.md", "v3/run_incart.py", "v3/analysis.py", "v3/preprocess.py", "v3/train_v3.py",
-          "v3/results/train_manifest.json", "v3/results/detector_gate.json", "v2/common.py"]
+          "v3/results/train_manifest.json", "v3/results/detector_gate.json", "v2/common.py",
+          "v3/incart_raw_comments.txt", "v3/INCART_SHA256SUMS.txt"]
 
 
 def stop(msg):
@@ -68,23 +69,62 @@ def check_registration():
     return info
 
 
+def check_environment(manifest):
+    import scipy
+    want = manifest.get("environment", {})
+    have = {"numpy": np.__version__, "scipy": scipy.__version__, "torch": getattr(torch, "__version__", None)}
+    for name, value in have.items():
+        if name in want and want[name] != value:
+            stop(f"{name} is {value}, training used {want[name]}")
+    if wfdb.__version__ not in ("7.0.0", "fake"):
+        stop(f"wfdb is {wfdb.__version__}, expected 7.0.0")
+
+
+def clear_cache(out):
+    """Predictions are never reused: an old file could come from other code or data."""
+    for old in out.glob("*.npz"):
+        old.unlink()
+
+
+def make_fake_incart(folder):
+    """75 short two-lead records at 257 Hz cut from DS1-Val, in INCART file format."""
+    folder.mkdir(parents=True, exist_ok=True)
+    gate = json.loads((V3 / "results" / "detector_gate.json").read_text(encoding="utf-8"))["records"]
+    sums, n = [], 0
+    for row in gate:
+        path = str(ROOT / "v3_data" / "mitdb_val" / row["record"])
+        rec, ann = wfdb.rdrecord(path), wfdb.rdann(path, "atr")
+        lead = rec.p_signal[:, rec.sig_name.index("MLII")]
+        samples, symbols = np.asarray(ann.sample), np.asarray(ann.symbol)
+        size = len(lead) // 15
+        for k in range(15):
+            n += 1
+            name = f"I{n:02d}"
+            sig = resample_poly(lead[k * size:(k + 1) * size], 257, 360)
+            inside = (samples >= k * size) & (samples < (k + 1) * size)
+            pos = np.rint((samples[inside] - k * size) * 257 / 360).astype(np.int64)
+            keep = pos < len(sig) - 1
+            wfdb.wrsamp(name, fs=257, units=["mV", "mV"], sig_name=["I", "II"],
+                        p_signal=np.column_stack([-sig, sig]), fmt=["16", "16"],
+                        write_dir=str(folder))
+            wfdb.wrann(name, "atr", pos[keep], symbol=[str(c) for c in symbols[inside][keep]],
+                       write_dir=str(folder))
+            sums += [f"{sha(folder / f'{name}.{e}')}  {name}.{e}" for e in ("hea", "dat", "atr")]
+    (folder / "sums.txt").write_text("\n".join(sums), encoding="utf-8")
+
+
 def load_records(rehearsal):
     """Returns [(record, patient index, lead signal at 257 Hz, annotation samples, symbols)]."""
     out = []
-    if rehearsal:
-        names = json.loads((V3 / "results" / "detector_gate.json").read_text(encoding="utf-8"))["records"]
-        for i, row in enumerate(names):
-            path = str(ROOT / "v3_data" / "mitdb_val" / row["record"])
-            rec, ann = wfdb.rdrecord(path), wfdb.rdann(path, "atr")
-            sig = resample_poly(rec.p_signal[:, rec.sig_name.index("MLII")], 257, 360)
-            samples = np.rint(np.asarray(ann.sample) * 257 / 360).astype(np.int64)
-            keep = samples < len(sig) - 1
-            out.append((row["record"], i, sig, samples[keep], [c for c, k in zip(ann.symbol, keep) if k]))
-        return out
-
-    data = ROOT / "v3_data" / "incart"
+    if rehearsal:  # same loading code as the official run, on a fake INCART folder
+        data = ROOT / "v3_artifacts" / "rehearsal" / "fake_incart"
+        make_fake_incart(data)
+        sums = data / "sums.txt"
+    else:
+        data = ROOT / "v3_data" / "incart"
+        sums = V3 / "INCART_SHA256SUMS.txt"
     expected = {l.split()[1]: l.split()[0].lower() for l in
-                (V3 / "INCART_SHA256SUMS.txt").read_text(encoding="utf-8-sig").splitlines() if l.strip()}
+                sums.read_text(encoding="utf-8-sig").splitlines() if l.strip()}
     text = (V3 / "incart_raw_comments.txt").read_text(encoding="utf-8-sig")
     patient = {}
     for block in text.split("=== RECORD ")[1:]:
@@ -109,12 +149,28 @@ def true_counts(symbols):
     return np.bincount(y, minlength=5)[:5]
 
 
+def qrs_offsets(filtered, positions):
+    """Samples from each annotation to the largest absolute value within 150 ms (descriptive)."""
+    out = []
+    for p in positions:
+        low = max(0, p - 54)
+        out.append(low + int(np.argmax(np.abs(filtered[low:p + 55]))) - p)
+    return out
+
+
+def offset_summary(offsets):
+    ms = np.asarray(offsets, dtype=np.float64) * 1000 / 360
+    q = np.percentile(ms, (5, 25, 50, 75, 95))
+    return {"n": len(ms), "p5": q[0], "p25": q[1], "median": q[2], "p75": q[3], "p95": q[4]}
+
+
 def build_sets(records):
     """All preprocessing and the detector run finish before any model is loaded."""
     sets = {k: {"X": [], "RR": [], "y": [], "pat": []} for k in ("annot", "nsens", "det")}
     n_pat = 1 + max(r[1] for r in records)
     reference = np.zeros((n_pat, 5))
     det_log = []
+    offsets = []
     for name, pat, lead, samples, symbols in records:
         if not np.all(np.isfinite(lead)):
             stop(name + ": non-finite signal values")
@@ -125,6 +181,7 @@ def build_sets(records):
         beat = np.array([c in BEATS for c in symbols])
         ref, ref_sym = scaled[beat], [c for c, k in zip(symbols, beat) if k]
         reference[pat] += true_counts(ref_sym)
+        offsets += qrs_offsets(filtered, ref)
 
         log = io.StringIO()
         with contextlib.redirect_stdout(log):
@@ -151,7 +208,7 @@ def build_sets(records):
     for s in sets.values():
         for k in s:
             s[k] = np.concatenate(s[k])
-    return sets, reference, det_log, n_pat
+    return sets, reference, det_log, n_pat, offset_summary(offsets)
 
 
 def predict_all(sets, manifest, out):
@@ -163,17 +220,15 @@ def predict_all(sets, manifest, out):
     logits = {}
     for run in manifest["runs"]:
         arm = "NoPostRR" if "NoPostRR" in run["name"] else "FULL"
-        cache = out / f"{run['name']}.npz"
-        if not cache.exists():
-            state = torch.load(ckpts / f"{run['name']}.pt", map_location=common.DEVICE, weights_only=False)
-            model = common.build_model(use_rr=True, use_se=False)
-            model.load_state_dict(state["state_dict"])
-            result = {}
-            for key, s in sets.items():
-                RR = P.apply_arm((s["RR"] - mean) / std, arm)
-                result[key], _ = common.predict_logits(model, common.make_eval_loader(s["X"], RR, s["y"]))
-            np.savez(cache, **result)
-        logits[(arm, run["seed"])] = dict(np.load(cache))
+        state = torch.load(ckpts / f"{run['name']}.pt", map_location=common.DEVICE, weights_only=False)
+        model = common.build_model(use_rr=True, use_se=False)
+        model.load_state_dict(state["state_dict"])
+        result = {}
+        for key, s in sets.items():
+            RR = P.apply_arm((s["RR"] - mean) / std, arm)
+            result[key], _ = common.predict_logits(model, common.make_eval_loader(s["X"], RR, s["y"]))
+        np.savez(out / f"{run['name']}.npz", **result)  # kept for audit, never read back
+        logits[(arm, run["seed"])] = result
         print("predicted", run["name"], flush=True)
     return logits
 
@@ -256,7 +311,18 @@ def evaluate(sets, reference, logits, manifest, n_pat):
 
     annot = {a: conf["annot", a] for a in ARMS}
     matched = {a: conf["det", a] for a in ARMS}
+    support = conf["annot", "FULL"][0].sum(axis=2)[:, :4]
+    empty = ((w @ support) == 0).sum(axis=0)
+    detector_metrics = {
+        label: {a: {"macro_f1_4": float(np.mean([f1(c.sum(axis=0)) for c in table[a]])),
+                    "per_class": per_class(table[a])} for a in ARMS}
+        for label, table in (("matched", matched), ("end_to_end", end_to_end))}
+
     return {
+        "bootstrap_replicates_without_class": dict(zip("NSVF", (int(v) for v in empty))),
+        "detector_metrics": detector_metrics,
+        "dropped_reference_beats_N_S_V_F": (reference.sum(axis=0)[:4]
+                                            - conf["annot", "FULL"][0].sum(axis=(0, 2))[:4]).tolist(),
         "H1": h1, "H2": h2,
         "macro_f1_4": {a: float(np.mean([f1(c.sum(axis=0)) for c in conf["annot", a]])) for a in ARMS},
         "calibration": scores,
@@ -285,20 +351,23 @@ def main():
 
     out = ROOT / "v3_artifacts" / ("rehearsal" if args.rehearsal else "incart")
     out.mkdir(parents=True, exist_ok=True)
-    if args.rehearsal:
-        for old in out.glob("*.npz"):
-            old.unlink()
+    clear_cache(out)
     with open(out / "attempts.log", "a", encoding="utf-8") as f:
         f.write(f"{dt.datetime.now(dt.timezone.utc).isoformat()} {git('rev-parse', 'HEAD').stdout.strip()}\n")
 
     manifest = json.loads((V3 / "results" / "train_manifest.json").read_text(encoding="utf-8"))
-    sets, reference, det_log, n_pat = build_sets(load_records(args.rehearsal))
+    check_environment(manifest)
+    sets, reference, det_log, n_pat, offsets = build_sets(load_records(args.rehearsal))
     print("preprocessing done:", {k: len(v["y"]) for k, v in sets.items()}, flush=True)
     logits = predict_all(sets, manifest, out)
     res = evaluate(sets, reference, logits, manifest, n_pat)
     res.update({"mode": "rehearsal" if args.rehearsal else "official", "registration": registration,
-                "detector": det_log, "environment": common.environment_info(), "wfdb": wfdb.__version__})
+                "detector": det_log, "annotation_offset_ms": offsets,
+                "false_detections_total": sum(r["fp"] for r in det_log), "environment": common.environment_info(), "wfdb": wfdb.__version__})
     common.save_json(res, result)
+    if args.rehearsal:  # record that the rehearsal ran; no scores are stored
+        common.save_json({"completed": True, "commit": git("rev-parse", "HEAD").stdout.strip(),
+                          "environment": common.environment_info()}, V3 / "results" / "rehearsal_record.json")
     for h in ("H1", "H2"):
         r = res[h]
         print(f"{h}: d = {r['d']:+.4f}  97.5% interval [{r['low']:+.4f}, {r['high']:+.4f}]  {r['wording']}")

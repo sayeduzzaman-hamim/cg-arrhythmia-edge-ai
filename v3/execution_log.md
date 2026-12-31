@@ -165,3 +165,12 @@ Rule: each entry is written when its step is done. Outputs are referenced by fil
 - Entries 14, 15 and 20 were not in the history at ab0ef65. Any entry marked "recorded late" is a later write-up, not an original record. The ab0ef65 commit message names entry 20 but did not contain it.
 - Guard limitation: v3/guard_stage1a.py rebinds only wfdb.rdrecord. rdsamp, read_record and module-level rdrecord are not blocked. The AST flag list also misses the real loader _rd_segment. No evidence was found that STEP-1A loaded signals. Proposed correction: replace name patching with a sys.addaudithook check that refuses to open .dat files under the INCART folder, tested against each loader before it is relied on.
 - Hash verification depends on line endings: DATA_ENV_LOCK.json and 38 of 47 files in v2/results/SHA256SUMS.txt match only with CRLF. Verify with CRLF; locked files are not rewritten.
+
+
+### 23. Work after entry 22 (written 2026-12-31)
+- D0.9 accepted the protocol items; preprocessing, analysis and training code added (e576552 and the commit after it).
+- V3 training: 20 runs, manifest committed at e13a4f0. Checkpoints are kept locally with a zip backup; they are not in git.
+- Detector gate: script committed at 6ed1026, result at 7ca1148, passed (pooled sensitivity 0.9965, PPV 1.0000).
+- PREREG_V3 draft and runner committed at 6950c64. A rehearsal on DS1-Val ran. A technical review then found the items now decided in D0.10.
+- The comment in v3/preprocess.py calling P10 "not yet accepted" is stale (P10 was accepted in D0.9). The file is left unchanged because the training manifest fingerprints it.
+- No INCART signal has been processed by a model or detector.
