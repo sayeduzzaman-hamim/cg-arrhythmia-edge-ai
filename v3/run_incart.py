@@ -54,6 +54,16 @@ def git(*a):
     return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
 
 
+def frozen_matches(commit):
+    """Compare file contents with the commit, so hidden local edits are caught too."""
+    for f in FROZEN:
+        blob = git("rev-parse", f"{commit}:{f}").stdout.strip()
+        have = {git("hash-object", f"--path={f}", f).stdout.strip(),
+                git("hash-object", "--no-filters", f).stdout.strip()}
+        if not blob or blob not in have:
+            stop(f + " differs from commit " + commit[:12])
+
+
 def check_registration():
     record = V3 / "OSF_REGISTRATION.txt"
     for f in FROZEN + ["v3/OSF_REGISTRATION.txt"]:
@@ -62,11 +72,51 @@ def check_registration():
     if git("status", "--porcelain", "--untracked-files=no").stdout.strip():
         stop("there are uncommitted changes")
     info = dict(l.strip().split("=", 1) for l in record.read_text(encoding="utf-8-sig").splitlines() if "=" in l)
-    if "osf.io" not in info.get("url", "") or not info.get("date") or not info.get("commit"):
-        stop("OSF_REGISTRATION.txt needs url=, date= and commit=")
-    if git("diff", "--quiet", info["commit"], "HEAD", "--", *FROZEN).returncode:
-        stop("a frozen file differs from the registered commit")
+    commit = info.get("commit", "")
+    if not info.get("url", "").startswith("https://osf.io/") or not info.get("date"):
+        stop("OSF_REGISTRATION.txt needs url=https://osf.io/... and date=")
+    if not re.fullmatch(r"[0-9a-f]{40}", commit):
+        stop("commit= must be the full 40-character hash, not a branch, tag or short hash")
+    if git("cat-file", "-t", commit).stdout.strip() != "commit":
+        stop("commit= is not a commit in this repository")
+    if git("merge-base", "--is-ancestor", commit, "HEAD").returncode:
+        stop("the registered commit is not part of the current history")
+    if len(git("log", "--format=%H", "--", "v3/OSF_REGISTRATION.txt").stdout.split()) != 1:
+        stop("OSF_REGISTRATION.txt was changed after its first commit")
+    frozen_matches(commit)
     return info
+
+
+def preflight():
+    """Checks that need no INCART signal values: file hashes, headers, annotation positions."""
+    if git("status", "--porcelain", "--untracked-files=no").stdout.strip():
+        stop("there are uncommitted changes")
+    frozen_matches(git("rev-parse", "HEAD").stdout.strip())
+    manifest = json.loads((V3 / "results" / "train_manifest.json").read_text(encoding="utf-8"))
+    check_environment(manifest)
+    for run in manifest["runs"]:
+        ck = ROOT / "v3_artifacts" / "train" / "checkpoints" / f"{run['name']}.pt"
+        if sha(ck).lower() != run["checkpoint_sha256"].lower():
+            stop("checkpoint hash mismatch: " + run["name"])
+    data = ROOT / "v3_data" / "incart"
+    lines = (V3 / "INCART_SHA256SUMS.txt").read_text(encoding="utf-8-sig").splitlines()
+    expected = {l.split()[1]: l.split()[0].lower() for l in lines if l.strip()}
+    names = sorted(n[:-4] for n in expected if n.endswith(".dat"))
+    if len(names) != 75:
+        stop(f"expected 75 records, found {len(names)}")
+    for name in names:
+        for ext in ("hea", "dat", "atr"):
+            if sha(data / f"{name}.{ext}") != expected[f"{name}.{ext}"]:
+                stop(f"hash mismatch: {name}.{ext}")
+        hdr, ann = wfdb.rdheader(str(data / name)), wfdb.rdann(str(data / name), "atr")
+        if hdr.fs != 257 or "II" not in hdr.sig_name:
+            stop(name + ": unexpected sampling rate or lead")
+        keep = np.array([s for s, c in zip(ann.sample, ann.symbol) if c in P.LABEL or c in P.RR_ONLY])
+        scaled = P.scale_indices(keep)
+        if np.any(np.diff(scaled) <= 0):
+            stop(name + ": two beat annotations share a position")
+        P.check_alignment(keep, scaled, int(np.ceil(hdr.sig_len * 360 / 257)))
+    print("PREFLIGHT PASSED: frozen files, environment, 20 checkpoints, 75 records")
 
 
 def check_environment(manifest):
@@ -76,7 +126,7 @@ def check_environment(manifest):
     for name, value in have.items():
         if name in want and want[name] != value:
             stop(f"{name} is {value}, training used {want[name]}")
-    if wfdb.__version__ not in ("7.0.0", "fake"):
+    if wfdb.__version__ != "7.0.0":
         stop(f"wfdb is {wfdb.__version__}, expected 7.0.0")
 
 
@@ -340,7 +390,11 @@ def evaluate(sets, reference, logits, manifest, n_pat):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rehearsal", action="store_true")
+    ap.add_argument("--preflight", action="store_true")
     args = ap.parse_args()
+    if args.preflight:
+        preflight()
+        return
     result = ROOT / "v3_artifacts" / "rehearsal" / "results.json" if args.rehearsal \
         else V3 / "results" / "incart_results.json"
     registration = None
@@ -364,7 +418,9 @@ def main():
     res.update({"mode": "rehearsal" if args.rehearsal else "official", "registration": registration,
                 "detector": det_log, "annotation_offset_ms": offsets,
                 "false_detections_total": sum(r["fp"] for r in det_log), "environment": common.environment_info(), "wfdb": wfdb.__version__})
-    common.save_json(res, result)
+    partial = result.with_name(result.name + ".partial")
+    common.save_json(res, partial)
+    partial.replace(result)
     if args.rehearsal:  # record that the rehearsal ran; no scores are stored
         common.save_json({"completed": True, "commit": git("rev-parse", "HEAD").stdout.strip(),
                           "environment": common.environment_info()}, V3 / "results" / "rehearsal_record.json")

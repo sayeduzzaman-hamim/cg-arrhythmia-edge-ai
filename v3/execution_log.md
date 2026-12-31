@@ -174,3 +174,6 @@ Rule: each entry is written when its step is done. Outputs are referenced by fil
 - PREREG_V3 draft and runner committed at 6950c64. A rehearsal on DS1-Val ran. A technical review then found the items now decided in D0.10.
 - The comment in v3/preprocess.py calling P10 "not yet accepted" is stale (P10 was accepted in D0.9). The file is left unchanged because the training manifest fingerprints it.
 - No INCART signal has been processed by a model or detector.
+
+### 24. Pre-registration hardening (2026-12-31)
+- Full-hash, single-commit registration record; content comparison of frozen files; test value removed from the wfdb check; preflight mode; result file written atomically. No INCART signal processed by a model or detector.

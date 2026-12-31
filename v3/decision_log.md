@@ -90,3 +90,9 @@ Status: ACCEPTED on 2026-12-31. Basis: the owner's preferences for A1 to A7 and 
 - A5: bootstrap replicates without a class are counted (P5).
 - A6: the Ayub and Mosleh reference is given with title, authors, venue and the page where it is listed.
 - A7: documentation is reconciled by additions only.
+
+## D0.11 (owner confirmation)
+Status: ACCEPTED on 2026-12-31 by user, who typed ACCEPT in apply_phase5.py.
+- Confirms D0.10. A1 to A7 are the item numbers of the technical review given to the owner; that review file is not stored in the repository.
+- The Ayub and Mosleh reference stays in PREREG_V3 section 1.
+- Registration check hardened and protocol wording clarified before registration.

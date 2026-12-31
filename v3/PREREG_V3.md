@@ -8,7 +8,7 @@ This document is self-contained. Where it differs from earlier decision records,
 - INCART: files downloaded and hash-verified, headers, patient comments and annotation symbol counts read. No model or detector has processed an INCART signal. The STEP-1A download preceded its written acceptance.
 - V3 training is complete. DS1-Val mean 4-class macro-F1 over 10 seeds was seen: FULL 0.6289, NoPostRR 0.6215. These values also selected checkpoints and are not evidence for H1.
 - Pipeline rehearsals on DS1-Val (before registration) printed H1 and H2 style numbers, including a small FULL advantage and a lower ECE after temperature scaling. They used no INCART data and are not evidence.
-- Ayub FE, Mosleh S. "Selective Arrhythmia Classification Across ECG Recording Sources: Decomposing Cross-Source Abstention Failure into Ranking Degradation and Threshold Shift". Zenodo, 2026 (listed under "Cited by" at https://physionet.org/content/incartdb/1.0.0/, checked 2026-12-31; record DOI not verified). It reports on INCART that temperature scaling lowered ECE, with a different model and detected beats. H2 is informed by it.
+- Ayub FE, Mosleh S. "Selective Arrhythmia Classification Across ECG Recording Sources: Decomposing Cross-Source Abstention Failure into Ranking Degradation and Threshold Shift". Zenodo, 2026 https://doi.org/10.5281/zenodo.25252364 (listed under "Cited by" at https://physionet.org/content/incartdb/1.0.0/, checked 2026-12-31). The following was read from a PDF copy of the preprint; identity of that copy with the Zenodo record was not checked. It reports on INCART that temperature scaling lowered ECE, with a different model and detected beats. H2 is informed by it.
 - The original text of earlier decisions D0.1 to D0.6 was not recovered.
 
 ## 2. Question
@@ -32,7 +32,7 @@ How much does INCART 4-class macro-F1 change when a model cannot use the next-be
 - Annotation index round(i*360/257). Every index must be within half a sample of the original time and inside the signal, else the run stops before inference.
 - Mapping: N = N, L, R, e, j, B; S = A, a, J, S; V = V, E; F = F; Q = /, f, Q. n is kept in the RR sequence and not scored. Other symbols are removed.
 - RR in seconds; local_rr is the mean of up to ten intervals ending at the current beat. First and last beat of a record and windows outside the signal are dropped; the number of reference N, S, V, F beats not scored is reported.
-- INCART annotations are mid-QRS, while MIT-BIH training windows were centred on MIT-BIH annotation positions, generally at the R peak. No offset correction is applied; the effect is unknown. The offset from each INCART annotation to the largest absolute filtered value within 150 ms is reported descriptively.
+- INCART annotations are mid-QRS, while MIT-BIH training windows were centred on MIT-BIH annotation positions, generally at the R peak. No offset correction is applied; the effect is unknown. The offset from each INCART beat annotation to the largest absolute filtered value within 150 ms is reported descriptively.
 - The primary analysis uses reference annotation positions.
 
 ## 6. Confirmatory hypotheses (m = 2, family-wise alpha 0.05)
@@ -63,7 +63,7 @@ Top-label ECE over the five softmax outputs, 15 equal-width bins [k/15, (k+1)/15
 | L > 0 and d >= 0.01 | worsening |
 
 ## 7. Secondary analyses (descriptive)
-Unadjusted 95% intervals (same patient resamples) are given only for the FULL minus NoPostRR differences in N/S/V macro-F1, the n-to-N analysis, and detector matched-beat and end-to-end macro-F1. All other secondary quantities are point estimates.
+Unadjusted 95% intervals (same patient resamples) are given only for the FULL minus NoPostRR differences in N/S/V macro-F1, and in 4-class (N, S, V, F) macro-F1 for the n-to-N analysis (n scored as N) and for detector matched beats and end-to-end beats. All other secondary quantities are point estimates.
 - N, S, V macro-F1; per-class Se, +P, F1, support and number of patients; per-patient macro-F1 (a class absent in a patient scores 0); NLL and Brier (FULL raw and scaled, NoPostRR raw).
 - Number of bootstrap replicates in which each class has no true beat.
 - n mapped to N.
@@ -72,7 +72,7 @@ Unadjusted 95% intervals (same patient resamples) are given only for the FULL mi
 - Not performed: the Random Forest, CNN-only and RR-only comparisons accepted earlier (D0.7, D0.9 P12) were removed by decision D0.10 before any INCART processing, to keep the study on one question.
 
 ## 8. Run rules
-- One official run of v3/run_incart.py, after this file and the OSF record are committed. The code, this file, the training manifest, the gate result, the patient comments and the data checksum list are frozen. Saved predictions are never reused.
+- One official run of v3/run_incart.py, after this file and the OSF record are committed. The files listed as FROZEN in v3/run_incart.py (runner, analysis, preprocessing, training script, v2/common.py, this file, training manifest, gate result, patient comments, data checksum list) are frozen. The OSF registration text states the full 40-character hash of the registered commit; v3/OSF_REGISTRATION.txt records the same hash and is committed once. Saved predictions are never reused.
 - If the run stops before a result file exists, the reason is recorded and the run may be repeated with unchanged code. Any code change is a documented deviation.
 - No change to the primary analysis after INCART outputs exist. New ideas are separate studies.
 
