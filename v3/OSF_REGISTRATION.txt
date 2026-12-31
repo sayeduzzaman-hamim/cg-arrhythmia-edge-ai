@@ -1,0 +1,3 @@
+url=https://osf.io/efmt3/
+date=2026-12-31
+commit=b14e1ff3f8e91cf62c7be471bec401c12f668698
