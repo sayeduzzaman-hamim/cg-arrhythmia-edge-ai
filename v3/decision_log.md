@@ -70,3 +70,12 @@ The 256-sample window still contains 128 samples after the R-peak (about 0.36 s 
 - Matching is one-to-one (greedy, in sample order; inputs must be sorted). The source for this is compare(), not the class docstring.
 - Known D0.7 defects, not yet resolved: DS1-Val use in section 2 contradicts section 7; H1 has no rule for a negative result beyond the threshold; the header says D0.6 is amended while section 3 says unchanged.
 - D0.8, if present above, remains PROPOSED. See PROTOCOL_PROPOSALS.md.
+
+
+## D0.9 (accepted protocol items)
+Status: ACCEPTED on 2026-12-31 by user.
+- Accepted: P1, P2, P3, P5, P6, P8, P9, P11 (window_width = 55) and P12 as written in v3/PROTOCOL_PROPOSALS.md (commit f7bee8f).
+- P4 revised: the model keeps the 5 outputs of V2 model D. Class weights and loss are unchanged. True-Q beats are not scored; a predicted Q on an N, S, V or F beat is an error.
+- P7 revised (amends the D0.7 arm description): both arms use the same architecture and the V2 recipe. NoPostRR sets the standardised post_rr input to 0 (the DS1-Train mean) in training, validation and test.
+- P10 revised: MIT-BIH uses the locked V2 npz unchanged. The INCART rules of P10 apply, and INCART RR features are standardised with the DS1-Train mean and std.
+- Implementation details, to be restated in PREREG_V3 and changeable only before it is locked: temperature fitted as in V2 (bounded search 0.05 to 10); ECE bins are [k/15, (k+1)/15) with 1.0 in the last bin; bootstrap generator seed 20261231; percentile interval 1.25 to 98.75.
