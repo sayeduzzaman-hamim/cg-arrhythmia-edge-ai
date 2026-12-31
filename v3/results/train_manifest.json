@@ -1,0 +1,237 @@
+{
+  "mode": "official",
+  "code_fingerprint": "49D35A442E0503B302EC3E110C8780CEA7B02B43D703A3F3EFBE1C8F7EC56976",
+  "data_sha256": "3D97B3ECD0603DE03E53F78AAC28374E74E0E812663D5BA73B30A3DAAA79457E",
+  "rr_mean": [
+    0.7632097601890564,
+    0.7632521390914917,
+    0.7632187604904175,
+    0.9997034072875977
+  ],
+  "rr_std": [
+    0.5486140251159668,
+    0.5486438870429993,
+    0.2376692146062851,
+    0.1688246876001358
+  ],
+  "class_weights": [
+    1.0,
+    11.008218765258789,
+    2.5478756427764893,
+    15.0,
+    15.0
+  ],
+  "environment": {
+    "python": "3.13.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.14.1+cu126",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 2050",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sklearn": "1.10.0",
+    "git_commit": "5a3927daa91b699dbc6ffa97063c812874cfd62f"
+  },
+  "runs": [
+    {
+      "name": "V3_FULL_seed42",
+      "seed": 42,
+      "params": 139557,
+      "best_epoch": 14,
+      "best_val_macro_f1_4": 0.626105488453855,
+      "temperature": 0.9150900543978059,
+      "temperature_at_bound": false,
+      "checkpoint_sha256": "BD726F6BF5CCEA876FF21E4A05D2AE6B26DBF7530ED88301E2657B55C562245C"
+    },
+    {
+      "name": "V3_FULL_seed123",
+      "seed": 123,
+      "params": 139557,
+      "best_epoch": 5,
+      "best_val_macro_f1_4": 0.6296298745190517,
+      "temperature": 0.6319400491485848,
+      "temperature_at_bound": false,
+      "checkpoint_sha256": "5324A9875D81465BB2E9CE3EB3CD4B9E3D52B4C86E9AAB109E1C27D9175B5C16"
+    },
+    {
+      "name": "V3_FULL_seed456",
+      "seed": 456,
+      "params": 139557,
+      "best_epoch": 5,
+      "best_val_macro_f1_4": 0.6295520728992815,
+      "temperature": 0.7601469563491813,
+      "temperature_at_bound": false,
+      "checkpoint_sha256": "6E8EE53C99704B5861B9FB648185BFB6883C09EE86D68038FA5EA7B2E0251FA9"
+    },
+    {
+      "name": "V3_FULL_seed789",
+      "seed": 789,
+      "params": 139557,
+      "best_epoch": 2,
+      "best_val_macro_f1_4": 0.6166119184780149,
+      "temperature": 0.6028530277038262,
+      "temperature_at_bound": false,
+      "checkpoint_sha256": "07BFB5757BDD9F21B91B0911472E72C0F47DBCA57E2C78C496787C3B7390D954"
+    },
+    {
+      "name": "V3_FULL_seed2024",
+      "seed": 2024,
+      "params": 139557,
+      "best_epoch": 11,
+      "best_val_macro_f1_4": 0.6417487802459713,
+      "temperature": 0.7409980260138443,
+      "temperature_at_bound": false,
+      "checkpoint_sha256": "8F0256D5A34E695E5C3D14A3BE9E287E1A1E44241C6AEACD5460E08E6B80C604"
+    },
+    {
+      "name": "V3_FULL_seed7",
+      "seed": 7,
+      "params": 139557,
+      "best_epoch": 9,
+      "best_val_macro_f1_4": 0.6168310911663958,
+      "temperature": 0.9013655622831727,
+      "temperature_at_bound": false,
+      "checkpoint_sha256": "346CF3D0A69D4E32EAA3743FFA046503C68FD2D3162D355A03D0620C7E19E00D"
+    },
+    {
+      "name": "V3_FULL_seed31",
+      "seed": 31,
+      "params": 139557,
+      "best_epoch": 2,
+      "best_val_macro_f1_4": 0.6098552820547207,
+      "temperature": 0.5836211671598421,
+      "temperature_at_bound": false,
+      "checkpoint_sha256": "A5FAC7192305FB3BBD55C32A8350981774D7496C7FFBA95009A9D97C5EDBF333"
+    },
+    {
+      "name": "V3_FULL_seed101",
+      "seed": 101,
+      "params": 139557,
+      "best_epoch": 4,
+      "best_val_macro_f1_4": 0.6288493876502705,
+      "temperature": 0.5255241227892843,
+      "temperature_at_bound": false,
+      "checkpoint_sha256": "C888DA386A4A8038EFF66E96BB79AD6165A1E6186482CCDFC6172D1895EB4196"
+    },
+    {
+      "name": "V3_FULL_seed314",
+      "seed": 314,
+      "params": 139557,
+      "best_epoch": 10,
+      "best_val_macro_f1_4": 0.664992340431754,
+      "temperature": 0.8574238036611288,
+      "temperature_at_bound": false,
+      "checkpoint_sha256": "4917180455810CFC2E9B2E2A9B7816D80ED9F8229D04E71AF76C88237C9B3896"
+    },
+    {
+      "name": "V3_FULL_seed999",
+      "seed": 999,
+      "params": 139557,
+      "best_epoch": 1,
+      "best_val_macro_f1_4": 0.6250265714315011,
+      "temperature": 0.5637238829682698,
+      "temperature_at_bound": false,
+      "checkpoint_sha256": "44E0E671B2D06BA125935DFEBE934DE75943A56FA55C7A156571D0A4878416B9"
+    },
+    {
+      "name": "V3_NoPostRR_seed42",
+      "seed": 42,
+      "params": 139557,
+      "best_epoch": 8,
+      "best_val_macro_f1_4": 0.5939044215897678,
+      "temperature": 0.7184341141031791,
+      "temperature_at_bound": false,
+      "checkpoint_sha256": "5F0EA1101E87701050BAD97C688114AD2C62E1AB256DD736D30A386647AA3D64"
+    },
+    {
+      "name": "V3_NoPostRR_seed123",
+      "seed": 123,
+      "params": 139557,
+      "best_epoch": 8,
+      "best_val_macro_f1_4": 0.6219786844974318,
+      "temperature": 0.7488621713920082,
+      "temperature_at_bound": false,
+      "checkpoint_sha256": "16DA884AF125967543DD59F86F4E113A4306052DC8401725865E8321646F3391"
+    },
+    {
+      "name": "V3_NoPostRR_seed456",
+      "seed": 456,
+      "params": 139557,
+      "best_epoch": 14,
+      "best_val_macro_f1_4": 0.6229813867550281,
+      "temperature": 0.81912009510074,
+      "temperature_at_bound": false,
+      "checkpoint_sha256": "4589E2FF962F199274F41ADE90F9BCC6B28D5C09ECE5EF94D5812818D0A8B172"
+    },
+    {
+      "name": "V3_NoPostRR_seed789",
+      "seed": 789,
+      "params": 139557,
+      "best_epoch": 2,
+      "best_val_macro_f1_4": 0.6234006586089718,
+      "temperature": 0.610938376736254,
+      "temperature_at_bound": false,
+      "checkpoint_sha256": "FA525970D2D17C4AE62300ED1A6C59FB11517AC7DA4BE42F8314BEA93268CB65"
+    },
+    {
+      "name": "V3_NoPostRR_seed2024",
+      "seed": 2024,
+      "params": 139557,
+      "best_epoch": 2,
+      "best_val_macro_f1_4": 0.6278774270554814,
+      "temperature": 0.5764021171794405,
+      "temperature_at_bound": false,
+      "checkpoint_sha256": "BE8F2035694FE4707CEC1494C873848D5B2F243A66EC18E2E3E71C540082AE60"
+    },
+    {
+      "name": "V3_NoPostRR_seed7",
+      "seed": 7,
+      "params": 139557,
+      "best_epoch": 7,
+      "best_val_macro_f1_4": 0.6350529446445978,
+      "temperature": 0.7083487933845857,
+      "temperature_at_bound": false,
+      "checkpoint_sha256": "992E537D279EF2C97616313F7AB84501B3A02B5F55FB62A0CEA0A5A759FFDC20"
+    },
+    {
+      "name": "V3_NoPostRR_seed31",
+      "seed": 31,
+      "params": 139557,
+      "best_epoch": 4,
+      "best_val_macro_f1_4": 0.6212639818875862,
+      "temperature": 0.8293325136636936,
+      "temperature_at_bound": false,
+      "checkpoint_sha256": "B05849D40C9084D691DF6FC5C922B850ACBB1E0E2D467EAB601817EF3333C243"
+    },
+    {
+      "name": "V3_NoPostRR_seed101",
+      "seed": 101,
+      "params": 139557,
+      "best_epoch": 3,
+      "best_val_macro_f1_4": 0.6278231406634431,
+      "temperature": 0.6346561477972887,
+      "temperature_at_bound": false,
+      "checkpoint_sha256": "6BBE7B404701B092EBF21FF02C379F4D99A9FA53334D8516A1A2BF1212CFFF9B"
+    },
+    {
+      "name": "V3_NoPostRR_seed314",
+      "seed": 314,
+      "params": 139557,
+      "best_epoch": 10,
+      "best_val_macro_f1_4": 0.6362513766370871,
+      "temperature": 0.8071027764555675,
+      "temperature_at_bound": false,
+      "checkpoint_sha256": "644D42DA1B594750DE096E9A583113F4894359D2902C3510ABEBF4D638DA3521"
+    },
+    {
+      "name": "V3_NoPostRR_seed999",
+      "seed": 999,
+      "params": 139557,
+      "best_epoch": 1,
+      "best_val_macro_f1_4": 0.6042290189347757,
+      "temperature": 0.580489296898341,
+      "temperature_at_bound": false,
+      "checkpoint_sha256": "BAA116CFA862873CAEF3EA7D7C0E414AD9A104519BCCA0700B51F4EC946C1B5E"
+    }
+  ]
+}
