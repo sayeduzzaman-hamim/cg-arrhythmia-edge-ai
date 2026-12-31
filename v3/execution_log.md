@@ -177,3 +177,7 @@ Rule: each entry is written when its step is done. Outputs are referenced by fil
 
 ### 24. Pre-registration hardening (2026-12-31)
 - Full-hash, single-commit registration record; content comparison of frozen files; test value removed from the wfdb check; preflight mode; result file written atomically. No INCART signal processed by a model or detector.
+
+### 25. Preflight finding and D0.12 (2026-12-31)
+- First preflight stopped: scaled annotation outside the signal. A header and annotation check of all 75 records found 7 records with one negative position each, none past the end, no duplicate beat positions.
+- v3/run_incart.py and PREREG_V3 changed as in D0.12. No INCART signal processed.

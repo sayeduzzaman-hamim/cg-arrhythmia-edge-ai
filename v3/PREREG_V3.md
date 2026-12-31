@@ -5,7 +5,7 @@ This document is self-contained. Where it differs from earlier decision records,
 
 ## 1. What was known before registration
 - V1 had beat-level leakage. DS2 results from an earlier V2 ablation (v2_02) had been seen before the V2 lock. No DS2 result is used in V3.
-- INCART: files downloaded and hash-verified, headers, patient comments and annotation symbol counts read. No model or detector has processed an INCART signal. The STEP-1A download preceded its written acceptance.
+- INCART: files downloaded and hash-verified, headers, patient comments and annotation symbol counts read. No model or detector has processed an INCART signal. The STEP-1A download preceded its written acceptance. Preflights before registration hashed the data files and read INCART headers and annotation positions; no signal samples were decoded. In records I04, I17, I35, I44, I57, I72 and I74 one beat annotation lies before the start of the signal.
 - V3 training is complete. DS1-Val mean 4-class macro-F1 over 10 seeds was seen: FULL 0.6289, NoPostRR 0.6215. These values also selected checkpoints and are not evidence for H1.
 - Pipeline rehearsals on DS1-Val (before registration) printed H1 and H2 style numbers, including a small FULL advantage and a lower ECE after temperature scaling. They used no INCART data and are not evidence.
 - Ayub FE, Mosleh S. "Selective Arrhythmia Classification Across ECG Recording Sources: Decomposing Cross-Source Abstention Failure into Ranking Degradation and Threshold Shift". Zenodo, 2026 https://doi.org/10.5281/zenodo.25252364 (listed under "Cited by" at https://physionet.org/content/incartdb/1.0.0/, checked 2026-12-31). The following was read from a PDF copy of the preprint; identity of that copy with the Zenodo record was not checked. It reports on INCART that temperature scaling lowered ECE, with a different model and detected beats. H2 is informed by it.
@@ -29,7 +29,7 @@ How much does INCART 4-class macro-F1 change when a model cannot use the next-be
 
 ## 5. INCART preprocessing
 - Resample 257 to 360 Hz (scipy resample_poly), 0.5 to 40 Hz fourth-order Butterworth with filtfilt, 256-sample window centred on the beat, per-beat z-score.
-- Annotation index round(i*360/257). Every index must be within half a sample of the original time and inside the signal, else the run stops before inference.
+- Annotation index round(i*360/257). Every index must be within half a sample of the original time and inside the signal, else the run stops before inference. One exception (D0.12): a record's first annotation may lie before the start of the signal. It is kept for the RR intervals and, like every first beat, is not scored.
 - Mapping: N = N, L, R, e, j, B; S = A, a, J, S; V = V, E; F = F; Q = /, f, Q. n is kept in the RR sequence and not scored. Other symbols are removed.
 - RR in seconds; local_rr is the mean of up to ten intervals ending at the current beat. First and last beat of a record and windows outside the signal are dropped; the number of reference N, S, V, F beats not scored is reported.
 - INCART annotations are mid-QRS, while MIT-BIH training windows were centred on MIT-BIH annotation positions, generally at the R peak. No offset correction is applied; the effect is unknown. The offset from each INCART beat annotation to the largest absolute filtered value within 150 ms is reported descriptively.

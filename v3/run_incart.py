@@ -87,6 +87,14 @@ def check_registration():
     return info
 
 
+def check_positions(samples, scaled, length):
+    """P.check_alignment, except that the first annotation may precede the signal (D0.12).
+    Returns how many annotations (0 or 1) lie before the start."""
+    early = int(len(scaled) > 0 and scaled[0] < 0)
+    P.check_alignment(np.asarray(samples)[early:], np.asarray(scaled)[early:], length)
+    return early
+
+
 def preflight():
     """Checks that need no INCART signal values: file hashes, headers, annotation positions."""
     if git("status", "--porcelain", "--untracked-files=no").stdout.strip():
@@ -115,7 +123,7 @@ def preflight():
         scaled = P.scale_indices(keep)
         if np.any(np.diff(scaled) <= 0):
             stop(name + ": two beat annotations share a position")
-        P.check_alignment(keep, scaled, int(np.ceil(hdr.sig_len * 360 / 257)))
+        check_positions(ann.sample, P.scale_indices(ann.sample), int(np.ceil(hdr.sig_len * 360 / 257)))
     print("PREFLIGHT PASSED: frozen files, environment, 20 checkpoints, 75 records")
 
 
@@ -227,7 +235,7 @@ def build_sets(records):
         raw = resample_poly(np.asarray(lead, dtype=np.float64), 360, 257)
         filtered = P.bandpass(raw)
         scaled = P.scale_indices(samples)
-        P.check_alignment(samples, scaled, len(raw))
+        early = check_positions(samples, scaled, len(raw))
         beat = np.array([c in BEATS for c in symbols])
         ref, ref_sym = scaled[beat], [c for c, k in zip(symbols, beat) if k]
         reference[pat] += true_counts(ref_sym)
@@ -241,7 +249,7 @@ def build_sets(records):
         for r_i, d_i in enumerate(cmp.matching_sample_nums):
             if d_i >= 0:
                 det_sym[d_i] = ref_sym[r_i]
-        det_log.append({"record": name, "reference": len(ref), "detected": len(det), "tp": int(cmp.tp),
+        det_log.append({"record": name, "annotations_before_start": early, "reference": len(ref), "detected": len(det), "tp": int(cmp.tp),
                         "fp": int(cmp.fp), "fn": int(cmp.fn),
                         "default_parameters_used": "default parameters" in log.getvalue()})
 

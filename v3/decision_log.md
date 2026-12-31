@@ -96,3 +96,10 @@ Status: ACCEPTED on 2026-12-31 by user, who typed ACCEPT in apply_phase5.py.
 - Confirms D0.10. A1 to A7 are the item numbers of the technical review given to the owner; that review file is not stored in the repository.
 - The Ayub and Mosleh reference stays in PREREG_V3 section 1.
 - Registration check hardened and protocol wording clarified before registration.
+
+## D0.12 (annotations before the signal start)
+Status: ACCEPTED on 2026-12-31 by user, who typed ACCEPT in apply_d012.py.
+- Finding: a preflight (headers and annotations only) showed one beat annotation at a negative sample in records I04, I17, I35, I44, I57, I72 and I74. PREREG_V3 section 5 would have stopped the official run.
+- Rule: a record's first annotation may precede the signal. It is kept for RR intervals and is not scored. Any other position outside the signal still stops the run.
+- Alternative not chosen: removing these annotations, which would also leave each following beat unscored.
+- Decided before registration and before any INCART signal was processed.
