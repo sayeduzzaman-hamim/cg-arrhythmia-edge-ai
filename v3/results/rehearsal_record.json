@@ -1,6 +1,6 @@
 {
   "completed": true,
-  "commit": "e9aef96fb116f3cead818c840151741602fa94aa",
+  "commit": "23ad2c72c530c07c8a6b189f75e0a8a335e13ce8",
   "environment": {
     "python": "3.13.7",
     "platform": "Windows-11-10.0.26300-SP0",
@@ -10,6 +10,6 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sklearn": "1.10.0",
-    "git_commit": "e9aef96fb116f3cead818c840151741602fa94aa"
+    "git_commit": "23ad2c72c530c07c8a6b189f75e0a8a335e13ce8"
   }
 }
