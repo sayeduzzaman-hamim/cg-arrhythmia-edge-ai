@@ -1,0 +1,71 @@
+{
+  "records": [
+    {
+      "record": "114",
+      "reference": 1879,
+      "detected": 1878,
+      "tp": 1878,
+      "fp": 0,
+      "fn": 1,
+      "sensitivity": 0.9994678020223523,
+      "ppv": 1.0,
+      "detector_log": "Learning initial signal parameters...\nFound 8 beats during learning. Initializing using learned parameters\nRunning QRS detection...\nQRS detection complete.\n"
+    },
+    {
+      "record": "124",
+      "reference": 1619,
+      "detected": 1590,
+      "tp": 1590,
+      "fp": 0,
+      "fn": 29,
+      "sensitivity": 0.9820877084620135,
+      "ppv": 1.0,
+      "detector_log": "Learning initial signal parameters...\nFound 8 beats during learning. Initializing using learned parameters\nRunning QRS detection...\nQRS detection complete.\n"
+    },
+    {
+      "record": "205",
+      "reference": 2656,
+      "detected": 2652,
+      "tp": 2652,
+      "fp": 0,
+      "fn": 4,
+      "sensitivity": 0.9984939759036144,
+      "ppv": 1.0,
+      "detector_log": "Learning initial signal parameters...\nFound 8 beats during learning. Initializing using learned parameters\nRunning QRS detection...\nQRS detection complete.\n"
+    },
+    {
+      "record": "220",
+      "reference": 2048,
+      "detected": 2047,
+      "tp": 2047,
+      "fp": 0,
+      "fn": 1,
+      "sensitivity": 0.99951171875,
+      "ppv": 1.0,
+      "detector_log": "Learning initial signal parameters...\nFound 8 beats during learning. Initializing using learned parameters\nRunning QRS detection...\nQRS detection complete.\n"
+    },
+    {
+      "record": "223",
+      "reference": 2605,
+      "detected": 2602,
+      "tp": 2602,
+      "fp": 0,
+      "fn": 3,
+      "sensitivity": 0.9988483685220729,
+      "ppv": 1.0,
+      "detector_log": "Learning initial signal parameters...\nFound 8 beats during learning. Initializing using learned parameters\nRunning QRS detection...\nQRS detection complete.\n"
+    }
+  ],
+  "pooled": {
+    "tp": 10769,
+    "fp": 0,
+    "fn": 38,
+    "sensitivity": 0.9964837605255853,
+    "ppv": 1.0
+  },
+  "threshold": 0.99,
+  "window_width": 55,
+  "input": "raw MLII, 360 Hz, unfiltered",
+  "passed": true,
+  "wfdb": "7.0.0"
+}
