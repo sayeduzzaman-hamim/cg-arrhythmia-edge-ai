@@ -1,0 +1,1160 @@
+{
+  "bootstrap_replicates_without_class": {
+    "N": 0,
+    "S": 0,
+    "V": 0,
+    "F": 0
+  },
+  "detector_metrics": {
+    "matched": {
+      "FULL": {
+        "macro_f1_4": 0.5398276697151554,
+        "per_class": {
+          "N": {
+            "se": 0.9419852523357075,
+            "ppv": 0.9823373428678884,
+            "f1": 0.9616379568850355,
+            "support": 151346,
+            "patients_with_class": 32
+          },
+          "S": {
+            "se": 0.5328497409326424,
+            "ppv": 0.22261116323210403,
+            "f1": 0.29929601085815166,
+            "support": 1930,
+            "patients_with_class": 18
+          },
+          "V": {
+            "se": 0.795425641025641,
+            "ppv": 0.9108694706625815,
+            "f1": 0.8460658497913123,
+            "support": 19500,
+            "patients_with_class": 30
+          },
+          "F": {
+            "se": 0.415962441314554,
+            "ppv": 0.029639061811622024,
+            "f1": 0.05231086132612206,
+            "support": 213,
+            "patients_with_class": 13
+          }
+        }
+      },
+      "NoPostRR": {
+        "macro_f1_4": 0.5351126956964691,
+        "per_class": {
+          "N": {
+            "se": 0.9328095886247407,
+            "ppv": 0.9821453274202832,
+            "f1": 0.956644545978326,
+            "support": 151346,
+            "patients_with_class": 32
+          },
+          "S": {
+            "se": 0.5364766839378238,
+            "ppv": 0.19508435012752595,
+            "f1": 0.2806292536267766,
+            "support": 1930,
+            "patients_with_class": 18
+          },
+          "V": {
+            "se": 0.7832564102564104,
+            "ppv": 0.8999928741617793,
+            "f1": 0.835227536558576,
+            "support": 19500,
+            "patients_with_class": 30
+          },
+          "F": {
+            "se": 0.4131455399061033,
+            "ppv": 0.04440478307219399,
+            "f1": 0.06794944662219786,
+            "support": 213,
+            "patients_with_class": 13
+          }
+        }
+      }
+    },
+    "end_to_end": {
+      "FULL": {
+        "macro_f1_4": 0.5346271900954853,
+        "per_class": {
+          "N": {
+            "se": 0.927697052909674,
+            "ppv": 0.9823373428678884,
+            "f1": 0.9541362167993336,
+            "support": 153677,
+            "patients_with_class": 32
+          },
+          "S": {
+            "se": 0.5246938775510204,
+            "ppv": 0.22261116323210403,
+            "f1": 0.2978720412523564,
+            "support": 1960,
+            "patients_with_class": 19
+          },
+          "V": {
+            "se": 0.7750362264528057,
+            "ppv": 0.9108694706625815,
+            "f1": 0.8343537801080784,
+            "support": 20013,
+            "patients_with_class": 31
+          },
+          "F": {
+            "se": 0.40456621004566207,
+            "ppv": 0.029639061811622024,
+            "f1": 0.05214672222217259,
+            "support": 219,
+            "patients_with_class": 14
+          }
+        }
+      },
+      "NoPostRR": {
+        "macro_f1_4": 0.529943648249582,
+        "per_class": {
+          "N": {
+            "se": 0.9186605672937395,
+            "ppv": 0.9821453274202832,
+            "f1": 0.9491470536481424,
+            "support": 153677,
+            "patients_with_class": 32
+          },
+          "S": {
+            "se": 0.528265306122449,
+            "ppv": 0.19508435012752595,
+            "f1": 0.2794381884148312,
+            "support": 1960,
+            "patients_with_class": 19
+          },
+          "V": {
+            "se": 0.7631789336930994,
+            "ppv": 0.8999928741617793,
+            "f1": 0.823645769827397,
+            "support": 20013,
+            "patients_with_class": 31
+          },
+          "F": {
+            "se": 0.40182648401826493,
+            "ppv": 0.04440478307219399,
+            "f1": 0.06754358110795755,
+            "support": 219,
+            "patients_with_class": 14
+          }
+        }
+      }
+    }
+  },
+  "dropped_reference_beats_N_S_V_F": [
+    135.0,
+    2.0,
+    13.0,
+    0.0
+  ],
+  "H1": {
+    "d": 0.012410661826809916,
+    "low": -0.0022010384088632404,
+    "high": 0.022032851881362364,
+    "per_seed": [
+      0.054939444247874,
+      0.031182258165359356,
+      -0.042925534800329124,
+      0.03554211170864874,
+      -0.0013043729425058492,
+      0.022383069442400205,
+      -0.008314403966603101,
+      -0.003532696116972489,
+      0.0324181375964408,
+      0.003718604933786618
+    ],
+    "seed_t_low": -0.007830201115412869,
+    "seed_t_high": 0.0326515247690327,
+    "wording": "no difference detected"
+  },
+  "H2": {
+    "d": -0.07322387579945366,
+    "low": -0.07999113388749397,
+    "high": -0.05960555823021595,
+    "per_seed": [
+      -0.0147196347820348,
+      -0.08244932441734389,
+      -0.062431449960427224,
+      -0.1270664056729635,
+      -0.0473139892210766,
+      -0.019483366359493597,
+      -0.1272565471061592,
+      -0.11642755027941265,
+      -0.015467393686970837,
+      -0.11962309650865435
+    ],
+    "seed_t_low": -0.10724617906153922,
+    "seed_t_high": -0.039201572537368105,
+    "wording": "success"
+  },
+  "macro_f1_4": {
+    "FULL": 0.5353144586514349,
+    "NoPostRR": 0.522903796824625
+  },
+  "calibration": {
+    "FULL_raw": {
+      "ece": 0.10550865008739355,
+      "nll": 0.33727649936934795,
+      "brier": 0.1645898839693905
+    },
+    "FULL_cal": {
+      "ece": 0.03228477428793986,
+      "nll": 0.276734362499458,
+      "brier": 0.1439438058484896
+    },
+    "NoPostRR_raw": {
+      "ece": 0.0899369821009888,
+      "nll": 0.35256305045305786,
+      "brier": 0.17734824554942524
+    }
+  },
+  "per_class": {
+    "FULL": {
+      "N": {
+        "se": 0.9235446978676844,
+        "ppv": 0.9855718192431546,
+        "f1": 0.9532402523329797,
+        "support": 153542,
+        "patients_with_class": 32
+      },
+      "S": {
+        "se": 0.48135852911133803,
+        "ppv": 0.25384391180327837,
+        "f1": 0.319540751721186,
+        "support": 1958,
+        "patients_with_class": 19
+      },
+      "V": {
+        "se": 0.816105,
+        "ppv": 0.856360794113581,
+        "f1": 0.8292511692915182,
+        "support": 20000,
+        "patients_with_class": 31
+      },
+      "F": {
+        "se": 0.44566210045662097,
+        "ppv": 0.021576494625112973,
+        "f1": 0.0392256612600553,
+        "support": 219,
+        "patients_with_class": 14
+      }
+    },
+    "NoPostRR": {
+      "N": {
+        "se": 0.9080518685441117,
+        "ppv": 0.9853514549570361,
+        "f1": 0.9445810804594185,
+        "support": 153542,
+        "patients_with_class": 32
+      },
+      "S": {
+        "se": 0.4755362614913177,
+        "ppv": 0.22392115749954916,
+        "f1": 0.2979552790546882,
+        "support": 1958,
+        "patients_with_class": 19
+      },
+      "V": {
+        "se": 0.79969,
+        "ppv": 0.8132499031167549,
+        "f1": 0.803585106819499,
+        "support": 20000,
+        "patients_with_class": 31
+      },
+      "F": {
+        "se": 0.4360730593607306,
+        "ppv": 0.02605153738428264,
+        "f1": 0.04549372096489377,
+        "support": 219,
+        "patients_with_class": 14
+      }
+    }
+  },
+  "secondary_95": {
+    "NSV_macro_f1": {
+      "d": 0.018636902337359353,
+      "low": 0.0020302095711401767,
+      "high": 0.028856568570273557
+    },
+    "n_mapped_to_N": {
+      "d": 0.012410156944208866,
+      "low": -0.00012332361854535572,
+      "high": 0.020782230475614984
+    },
+    "detector_matched": {
+      "d": 0.004714974018686313,
+      "low": -0.0017313651339222998,
+      "high": 0.014180970155625926
+    },
+    "detector_end_to_end": {
+      "d": 0.004683541845903266,
+      "low": -0.0017040381842346177,
+      "high": 0.014068552826753185
+    }
+  },
+  "per_patient_macro_f1_4": {
+    "FULL": [
+      0.4292789222749911,
+      0.3775172669732131,
+      0.4525623536551553,
+      0.48387590409628134,
+      0.40492324248598555,
+      0.5923105524628601,
+      0.4142861353300395,
+      0.2483622082491157,
+      0.46997110047766544,
+      0.46790340887555554,
+      0.4256291622597015,
+      0.5595795856975538,
+      0.48381631122664526,
+      0.44804298830486056,
+      0.41393700830215996,
+      0.43515824167391476,
+      0.466302293658881,
+      0.5082350778778222,
+      0.5751307230003516,
+      0.5649286281915519,
+      0.438092559100801,
+      0.4463733100794398,
+      0.49197361155677577,
+      0.4029529471103436,
+      0.43537215067121443,
+      0.37674717436367916,
+      0.3490672515217523,
+      0.5034217152904257,
+      0.5184631472856485,
+      0.33478621415632837,
+      0.4189916488976829,
+      0.3993757991645905
+    ],
+    "NoPostRR": [
+      0.42180363091650863,
+      0.3353389432617905,
+      0.44410193481102256,
+      0.486272397334346,
+      0.3983229089914232,
+      0.5317578799288719,
+      0.37493875620954525,
+      0.25459732934942203,
+      0.4648180243304969,
+      0.454049414519022,
+      0.3889980040038385,
+      0.5724263118146895,
+      0.4892757729356669,
+      0.43819475005071773,
+      0.4200921726765138,
+      0.4368717234055728,
+      0.4529091821998067,
+      0.5009754632410474,
+      0.5381101519201147,
+      0.5624011792124838,
+      0.44512283974706435,
+      0.4530659596519583,
+      0.4675125135773116,
+      0.3826452261334594,
+      0.43589713046485346,
+      0.3654015744065956,
+      0.3657796212860932,
+      0.49660239992415195,
+      0.5173398829480027,
+      0.34583015310314075,
+      0.3727425616316951,
+      0.411034734214841
+    ]
+  },
+  "reference_beats_N_S_V_F_Q": [
+    153677.0,
+    1960.0,
+    20013.0,
+    219.0,
+    6.0
+  ],
+  "scored_beats_N_S_V_F_Q": [
+    153542.0,
+    1958.0,
+    20000.0,
+    219.0,
+    6.0
+  ],
+  "mode": "official",
+  "registration": {
+    "url": "https://osf.io/efmt3/",
+    "date": "2026-12-31",
+    "commit": "b14e1ff3f8e91cf62c7be471bec401c12f668698"
+  },
+  "detector": [
+    {
+      "record": "I01",
+      "annotations_before_start": 0,
+      "reference": 2757,
+      "detected": 2908,
+      "tp": 2721,
+      "fp": 187,
+      "fn": 36,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I02",
+      "annotations_before_start": 0,
+      "reference": 2674,
+      "detected": 2676,
+      "tp": 2665,
+      "fp": 11,
+      "fn": 9,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I03",
+      "annotations_before_start": 0,
+      "reference": 2452,
+      "detected": 2532,
+      "tp": 2433,
+      "fp": 99,
+      "fn": 19,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I04",
+      "annotations_before_start": 1,
+      "reference": 2424,
+      "detected": 2494,
+      "tp": 2410,
+      "fp": 84,
+      "fn": 14,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I05",
+      "annotations_before_start": 0,
+      "reference": 1776,
+      "detected": 1673,
+      "tp": 1661,
+      "fp": 12,
+      "fn": 115,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I06",
+      "annotations_before_start": 0,
+      "reference": 2493,
+      "detected": 2493,
+      "tp": 2492,
+      "fp": 1,
+      "fn": 1,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I07",
+      "annotations_before_start": 0,
+      "reference": 2706,
+      "detected": 2706,
+      "tp": 2705,
+      "fp": 1,
+      "fn": 1,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I08",
+      "annotations_before_start": 0,
+      "reference": 2131,
+      "detected": 2139,
+      "tp": 2127,
+      "fp": 12,
+      "fn": 4,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I09",
+      "annotations_before_start": 0,
+      "reference": 2997,
+      "detected": 2997,
+      "tp": 2996,
+      "fp": 1,
+      "fn": 1,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I10",
+      "annotations_before_start": 0,
+      "reference": 3682,
+      "detected": 3681,
+      "tp": 3681,
+      "fp": 0,
+      "fn": 1,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I11",
+      "annotations_before_start": 0,
+      "reference": 2106,
+      "detected": 2106,
+      "tp": 2106,
+      "fp": 0,
+      "fn": 0,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I12",
+      "annotations_before_start": 0,
+      "reference": 2809,
+      "detected": 2809,
+      "tp": 2808,
+      "fp": 1,
+      "fn": 1,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I13",
+      "annotations_before_start": 0,
+      "reference": 2023,
+      "detected": 2023,
+      "tp": 2023,
+      "fp": 0,
+      "fn": 0,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I14",
+      "annotations_before_start": 0,
+      "reference": 1866,
+      "detected": 1867,
+      "tp": 1866,
+      "fp": 1,
+      "fn": 0,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I15",
+      "annotations_before_start": 0,
+      "reference": 2635,
+      "detected": 2637,
+      "tp": 2634,
+      "fp": 3,
+      "fn": 1,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I16",
+      "annotations_before_start": 0,
+      "reference": 1522,
+      "detected": 1511,
+      "tp": 1496,
+      "fp": 15,
+      "fn": 26,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I17",
+      "annotations_before_start": 1,
+      "reference": 1673,
+      "detected": 1674,
+      "tp": 1660,
+      "fp": 14,
+      "fn": 13,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I18",
+      "annotations_before_start": 0,
+      "reference": 3084,
+      "detected": 3087,
+      "tp": 3081,
+      "fp": 6,
+      "fn": 3,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I19",
+      "annotations_before_start": 0,
+      "reference": 2063,
+      "detected": 2050,
+      "tp": 2049,
+      "fp": 1,
+      "fn": 14,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I20",
+      "annotations_before_start": 0,
+      "reference": 2652,
+      "detected": 2595,
+      "tp": 2593,
+      "fp": 2,
+      "fn": 59,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I21",
+      "annotations_before_start": 0,
+      "reference": 2184,
+      "detected": 2184,
+      "tp": 2184,
+      "fp": 0,
+      "fn": 0,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I22",
+      "annotations_before_start": 0,
+      "reference": 3126,
+      "detected": 3042,
+      "tp": 3041,
+      "fp": 1,
+      "fn": 85,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I23",
+      "annotations_before_start": 0,
+      "reference": 2205,
+      "detected": 2205,
+      "tp": 2205,
+      "fp": 0,
+      "fn": 0,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I24",
+      "annotations_before_start": 0,
+      "reference": 2571,
+      "detected": 2570,
+      "tp": 2570,
+      "fp": 0,
+      "fn": 1,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I25",
+      "annotations_before_start": 0,
+      "reference": 1712,
+      "detected": 1710,
+      "tp": 1709,
+      "fp": 1,
+      "fn": 3,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I26",
+      "annotations_before_start": 0,
+      "reference": 1509,
+      "detected": 1510,
+      "tp": 1508,
+      "fp": 2,
+      "fn": 1,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I27",
+      "annotations_before_start": 0,
+      "reference": 2605,
+      "detected": 2607,
+      "tp": 2605,
+      "fp": 2,
+      "fn": 0,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I28",
+      "annotations_before_start": 0,
+      "reference": 1717,
+      "detected": 1719,
+      "tp": 1717,
+      "fp": 2,
+      "fn": 0,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I29",
+      "annotations_before_start": 0,
+      "reference": 2621,
+      "detected": 2630,
+      "tp": 2600,
+      "fp": 30,
+      "fn": 21,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I30",
+      "annotations_before_start": 0,
+      "reference": 2462,
+      "detected": 2452,
+      "tp": 2450,
+      "fp": 2,
+      "fn": 12,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I31",
+      "annotations_before_start": 0,
+      "reference": 3210,
+      "detected": 3177,
+      "tp": 3170,
+      "fp": 7,
+      "fn": 40,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I32",
+      "annotations_before_start": 0,
+      "reference": 1619,
+      "detected": 1621,
+      "tp": 1619,
+      "fp": 2,
+      "fn": 0,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I33",
+      "annotations_before_start": 0,
+      "reference": 1837,
+      "detected": 1833,
+      "tp": 1832,
+      "fp": 1,
+      "fn": 5,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I34",
+      "annotations_before_start": 0,
+      "reference": 1965,
+      "detected": 1947,
+      "tp": 1946,
+      "fp": 1,
+      "fn": 19,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I35",
+      "annotations_before_start": 1,
+      "reference": 3676,
+      "detected": 3675,
+      "tp": 3675,
+      "fp": 0,
+      "fn": 1,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I36",
+      "annotations_before_start": 0,
+      "reference": 3911,
+      "detected": 3910,
+      "tp": 3909,
+      "fp": 1,
+      "fn": 2,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I37",
+      "annotations_before_start": 0,
+      "reference": 2461,
+      "detected": 2461,
+      "tp": 2461,
+      "fp": 0,
+      "fn": 0,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I38",
+      "annotations_before_start": 0,
+      "reference": 2699,
+      "detected": 2663,
+      "tp": 2660,
+      "fp": 3,
+      "fn": 39,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I39",
+      "annotations_before_start": 0,
+      "reference": 1775,
+      "detected": 1772,
+      "tp": 1772,
+      "fp": 0,
+      "fn": 3,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I40",
+      "annotations_before_start": 0,
+      "reference": 2666,
+      "detected": 2693,
+      "tp": 2661,
+      "fp": 32,
+      "fn": 5,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I41",
+      "annotations_before_start": 0,
+      "reference": 1630,
+      "detected": 1635,
+      "tp": 1630,
+      "fp": 5,
+      "fn": 0,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I42",
+      "annotations_before_start": 0,
+      "reference": 3109,
+      "detected": 3109,
+      "tp": 3109,
+      "fp": 0,
+      "fn": 0,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I43",
+      "annotations_before_start": 0,
+      "reference": 2209,
+      "detected": 2209,
+      "tp": 2208,
+      "fp": 1,
+      "fn": 1,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I44",
+      "annotations_before_start": 1,
+      "reference": 2495,
+      "detected": 2495,
+      "tp": 2494,
+      "fp": 1,
+      "fn": 1,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I45",
+      "annotations_before_start": 0,
+      "reference": 1928,
+      "detected": 1928,
+      "tp": 1928,
+      "fp": 0,
+      "fn": 0,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I46",
+      "annotations_before_start": 0,
+      "reference": 2658,
+      "detected": 2659,
+      "tp": 2658,
+      "fp": 1,
+      "fn": 0,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I47",
+      "annotations_before_start": 0,
+      "reference": 1953,
+      "detected": 1953,
+      "tp": 1953,
+      "fp": 0,
+      "fn": 0,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I48",
+      "annotations_before_start": 0,
+      "reference": 2357,
+      "detected": 2357,
+      "tp": 2357,
+      "fp": 0,
+      "fn": 0,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I49",
+      "annotations_before_start": 0,
+      "reference": 2147,
+      "detected": 2146,
+      "tp": 2145,
+      "fp": 1,
+      "fn": 2,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I50",
+      "annotations_before_start": 0,
+      "reference": 2998,
+      "detected": 2996,
+      "tp": 2994,
+      "fp": 2,
+      "fn": 4,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I51",
+      "annotations_before_start": 0,
+      "reference": 2777,
+      "detected": 2779,
+      "tp": 2776,
+      "fp": 3,
+      "fn": 1,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I52",
+      "annotations_before_start": 0,
+      "reference": 1747,
+      "detected": 1747,
+      "tp": 1747,
+      "fp": 0,
+      "fn": 0,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I53",
+      "annotations_before_start": 0,
+      "reference": 2262,
+      "detected": 2270,
+      "tp": 2259,
+      "fp": 11,
+      "fn": 3,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I54",
+      "annotations_before_start": 0,
+      "reference": 2363,
+      "detected": 2694,
+      "tp": 2301,
+      "fp": 393,
+      "fn": 62,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I55",
+      "annotations_before_start": 0,
+      "reference": 2166,
+      "detected": 2163,
+      "tp": 2159,
+      "fp": 4,
+      "fn": 7,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I56",
+      "annotations_before_start": 0,
+      "reference": 1705,
+      "detected": 1704,
+      "tp": 1703,
+      "fp": 1,
+      "fn": 2,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I57",
+      "annotations_before_start": 1,
+      "reference": 2871,
+      "detected": 967,
+      "tp": 965,
+      "fp": 2,
+      "fn": 1906,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I58",
+      "annotations_before_start": 0,
+      "reference": 2325,
+      "detected": 2323,
+      "tp": 2323,
+      "fp": 0,
+      "fn": 2,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I59",
+      "annotations_before_start": 0,
+      "reference": 2148,
+      "detected": 2150,
+      "tp": 2143,
+      "fp": 7,
+      "fn": 5,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I60",
+      "annotations_before_start": 0,
+      "reference": 2475,
+      "detected": 2475,
+      "tp": 2474,
+      "fp": 1,
+      "fn": 1,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I61",
+      "annotations_before_start": 0,
+      "reference": 1454,
+      "detected": 1454,
+      "tp": 1454,
+      "fp": 0,
+      "fn": 0,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I62",
+      "annotations_before_start": 0,
+      "reference": 2269,
+      "detected": 2261,
+      "tp": 2260,
+      "fp": 1,
+      "fn": 9,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I63",
+      "annotations_before_start": 0,
+      "reference": 1994,
+      "detected": 1980,
+      "tp": 1976,
+      "fp": 4,
+      "fn": 18,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I64",
+      "annotations_before_start": 0,
+      "reference": 1913,
+      "detected": 1912,
+      "tp": 1910,
+      "fp": 2,
+      "fn": 3,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I65",
+      "annotations_before_start": 0,
+      "reference": 2664,
+      "detected": 2625,
+      "tp": 2621,
+      "fp": 4,
+      "fn": 43,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I66",
+      "annotations_before_start": 0,
+      "reference": 2340,
+      "detected": 2269,
+      "tp": 2263,
+      "fp": 6,
+      "fn": 77,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I67",
+      "annotations_before_start": 0,
+      "reference": 2975,
+      "detected": 2943,
+      "tp": 2933,
+      "fp": 10,
+      "fn": 42,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I68",
+      "annotations_before_start": 0,
+      "reference": 2644,
+      "detected": 2672,
+      "tp": 2641,
+      "fp": 31,
+      "fn": 3,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I69",
+      "annotations_before_start": 0,
+      "reference": 2169,
+      "detected": 2182,
+      "tp": 2164,
+      "fp": 18,
+      "fn": 5,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I70",
+      "annotations_before_start": 0,
+      "reference": 1666,
+      "detected": 1669,
+      "tp": 1666,
+      "fp": 3,
+      "fn": 0,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I71",
+      "annotations_before_start": 0,
+      "reference": 1670,
+      "detected": 1671,
+      "tp": 1670,
+      "fp": 1,
+      "fn": 0,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I72",
+      "annotations_before_start": 1,
+      "reference": 2270,
+      "detected": 2263,
+      "tp": 2263,
+      "fp": 0,
+      "fn": 7,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I73",
+      "annotations_before_start": 0,
+      "reference": 1992,
+      "detected": 1992,
+      "tp": 1992,
+      "fp": 0,
+      "fn": 0,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I74",
+      "annotations_before_start": 1,
+      "reference": 2405,
+      "detected": 2412,
+      "tp": 2402,
+      "fp": 10,
+      "fn": 3,
+      "default_parameters_used": false
+    },
+    {
+      "record": "I75",
+      "annotations_before_start": 0,
+      "reference": 2103,
+      "detected": 2102,
+      "tp": 2102,
+      "fp": 0,
+      "fn": 1,
+      "default_parameters_used": false
+    }
+  ],
+  "annotation_offset_ms": {
+    "n": 175907,
+    "p5": -19.444444444444443,
+    "p25": -5.555555555555555,
+    "median": 0.0,
+    "p75": 5.555555555555555,
+    "p95": 19.444444444444443
+  },
+  "false_detections_total": 1061,
+  "environment": {
+    "python": "3.13.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.14.1+cu126",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 2050",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sklearn": "1.10.0",
+    "git_commit": "1e044ff8b94b938cdc7b28589d7b52f6d0d0ee31"
+  },
+  "wfdb": "7.0.0"
+}
