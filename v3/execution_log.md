@@ -181,3 +181,11 @@ Rule: each entry is written when its step is done. Outputs are referenced by fil
 ### 25. Preflight finding and D0.12 (2026-12-31)
 - First preflight stopped: scaled annotation outside the signal. A header and annotation check of all 75 records found 7 records with one negative position each, none past the end, no duplicate beat positions.
 - v3/run_incart.py and PREREG_V3 changed as in D0.12. No INCART signal processed.
+
+### 26. Official INCART run (written 2027-01-01)
+- OSF registration https://osf.io/efmt3/, shown as registered 2026-12-31 6:40 PM. Registered code b14e1ff.
+- One attempt in attempts.log: 2026-12-31T17:28:25Z, HEAD 1e044ff. Result committed at 8e2380c.
+- H1: d=+0.0124, 97.5% interval [-0.0022, +0.0220]: no difference detected.
+- H2: d=-0.0732, 97.5% interval [-0.0800, -0.0596]: success.
+- OSF approval: the owner states he approved by the email link on 2026-12-31; exact time to be checked.
+- No frozen file and no primary analysis was changed after the run.
